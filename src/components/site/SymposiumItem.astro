@@ -10,11 +10,15 @@ const { item, lang = 'ja' } = Astro.props;
 const t = pick(lang);
 const d = item.data;
 const date = symposiumDate(lang, d);
+const inOrder = (own: string, other?: string) =>
+  (d.coOrganizerFirst ? [other, own] : [own, other]).filter(Boolean) as string[];
 const host =
   d.organizer === 'institute'
     ? t(
-        ['主催：生体分子デザイン研究所', d.coOrganizer].filter(Boolean).join('，'),
-        ['Organized by the Biomolecular Design Institute', d.coOrganizerEn].filter(Boolean).join(' and ')
+        `主催：${inOrder('生体分子デザイン研究所', d.coOrganizer).join('，')}`,
+        `Organized by ${inOrder('Biomolecular Design Institute', d.coOrganizerEn)
+          .map((name) => `the ${name}`)
+          .join(' and ')}`
       )
     : t('主催：CBI研究機構（研究機構全体で開催）', 'Organized by the CBI Research Institute as a whole');
 ---

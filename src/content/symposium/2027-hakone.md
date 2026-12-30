@@ -3,8 +3,9 @@ title: The Hakone Meeting on Molecular Robotics（仮称）
 titleEn: The Hakone Meeting on Molecular Robotics (tentative title)
 organizer: institute
 coOrganizer: 学術変革領域研究（A）「分子ロボット・エクスプローラーズ（分子ロボEX）」
-coOrganizerEn: the Molecular Robot Explorers project (MEXT Grant-in-Aid for Transformative Research Areas (A))
+coOrganizerEn: Molecular Robot Explorers project (MEXT Grant-in-Aid for Transformative Research Areas (A))
 coOrganizerUrl: https://molbot-ex.org/index.html
+coOrganizerFirst: true
 year: 2027
 startDate: 2027-03-17
 endDate: 2027-03-18
