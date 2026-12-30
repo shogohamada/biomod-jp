@@ -3,7 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/site/PageHero.astro';
 import Section from '~/components/site/Section.astro';
 import { pick, type Lang } from '~/utils/site';
-import { committee, network } from '~/content/members';
+import { committee, director, network } from '~/content/members';
 
 const { lang = 'ja' } = Astro.props as { lang?: Lang };
 const t = pick(lang);
@@ -27,6 +27,13 @@ const groups = [
     </p>
   </Section>
   <Section title={t('メンバー', 'Our team')}>
+    <dl class="mb-10">
+      <dt class="text-lg font-bold text-heading">{t('所長', 'Director')}</dt>
+      <dd class="mt-2">
+        <span class="text-xl">{t(director.name, director.nameEn ?? director.name)}</span>
+        <span class="ml-3 text-sm text-muted">{t(director.note, director.noteEn)}</span>
+      </dd>
+    </dl>
     <div class="grid gap-10 md:grid-cols-2">
       {
         groups.map((g) => (

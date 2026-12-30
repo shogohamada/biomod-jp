@@ -5,6 +5,14 @@ export interface Member {
   noteEn: string;
 }
 
+/** 所長 */
+export const director: Member = {
+  name: '浜田 省吾',
+  nameEn: 'Shogo Hamada',
+  note: '東京科学大学',
+  noteEn: 'Institute of Science Tokyo',
+};
+
 /** BIOMODコンペティション運営委員会 */
 export const committee: Member[] = [
   { name: '浜田 省吾', nameEn: 'Shogo Hamada', note: '日本・委員長', noteEn: 'Japan, Chair' },
