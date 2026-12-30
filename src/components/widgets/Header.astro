@@ -89,7 +89,7 @@ const persistKey = `header-${Array.from(
         },
       ]}
     >
-      <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
+      <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between lg:shrink-0']}>
         <a class="flex items-center" href={homeHref}>
           <Logo />
         </a>
@@ -98,7 +98,7 @@ const persistKey = `header-${Array.from(
         </div>
       </div>
       <nav
-        class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
+        class="items-center w-full lg:w-auto hidden lg:flex lg:mx-2 xl:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
         aria-label="Main navigation"
       >
         <ul
@@ -111,7 +111,7 @@ const persistKey = `header-${Array.from(
                   <>
                     <button
                       type="button"
-                      class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap lg:px-1.5 xl:px-4"
+                      class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap lg:px-1 xl:px-4"
                     >
                       {text}{' '}
                       <Icon
@@ -124,7 +124,7 @@ const persistKey = `header-${Array.from(
                         <li>
                           <a
                             class:list={[
-                              'first:rounded-t last:rounded-b lg:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-nowrap lg:px-1.5 xl:px-4',
+                              'first:rounded-t last:rounded-b lg:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-nowrap lg:px-1 xl:px-4',
                               { 'aw-link-active': isActive(href2) },
                             ]}
                             href={href2}
@@ -138,7 +138,7 @@ const persistKey = `header-${Array.from(
                 ) : (
                   <a
                     class:list={[
-                      'hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap lg:px-1.5 xl:px-4',
+                      'hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap lg:px-1 xl:px-4',
                       { 'aw-link-active': isActive(href) },
                     ]}
                     href={href}
