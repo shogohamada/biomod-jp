@@ -1,4 +1,4 @@
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { getFormattedDate } from './utils';
 
@@ -71,7 +71,3 @@ export const getPublications = async () =>
 
 export const getFacilities = async () =>
   (await getCollection('facilities')).sort((a, b) => a.data.order - b.data.order);
-
-/** 個別ページの本文．英語版は en/ フォルダーの同名ファイルを使い，なければ日本語の本文を使う */
-export const getBody = async (lang: Lang, item: CollectionEntry<'symposium' | 'facilities'>) =>
-  (lang === 'en' && (await getEntry('english', `${item.collection}/en/${item.id}`))) || item;

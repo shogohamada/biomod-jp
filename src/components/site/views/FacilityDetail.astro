@@ -3,15 +3,16 @@ import { render, type CollectionEntry } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/site/PageHero.astro';
 import Section from '~/components/site/Section.astro';
+import BodyPart from '~/components/site/BodyPart.astro';
 import Image from '~/components/common/Image.astro';
-import { getBody, pick, type Lang } from '~/utils/site';
+import { pick, type Lang } from '~/utils/site';
 
 const { facility, lang = 'ja' } = Astro.props as { facility: CollectionEntry<'facilities'>; lang?: Lang };
 const t = pick(lang);
 const { data, id } = facility;
 const title = t(data.title, data.titleEn);
 const lead = t(data.excerpt, data.excerptEn);
-const { Content } = await render(await getBody(lang, facility));
+const { Content } = await render(facility);
 ---
 
 <Layout lang={lang} alternate={t(`/en/network/${id}/`, `/network/${id}/`)} metadata={{ title, description: lead }}>
@@ -23,7 +24,7 @@ const { Content } = await render(await getBody(lang, facility));
   <Section tinted>
     <div class="grid gap-10 md:grid-cols-[2fr_1fr]">
       <div class="prose max-w-none prose-headings:text-heading prose-h2:mt-0 [&_h2~h2]:mt-10">
-        <Content />
+        <BodyPart lang={lang}><Content /></BodyPart>
       </div>
       <div>
         <Image

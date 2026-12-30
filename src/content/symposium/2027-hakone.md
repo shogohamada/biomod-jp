@@ -22,3 +22,9 @@ tentative: true
 excerpt: 分子ロボティクスやDNA材料をテーマとするミーティングを企画しています．会場・プログラム・参加方法は，決まり次第このページでお知らせします．
 excerptEn: A meeting on molecular robotics and DNA materials is being planned. The venue, program and registration details will be announced on this page.
 ---
+
+<!-- ここに日本語の本文（プログラムなど）を書きます -->
+
+---
+
+<!-- ここに英語の本文を書きます -->

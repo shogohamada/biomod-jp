@@ -1,0 +1,18 @@
+---
+/**
+ * 日英併記の本文から，片方の言語だけを出す．
+ * 最後の区切り線（---）より上が日本語，下が英語．英語がまだないときは，英語版にも日本語を出す
+ */
+import type { Lang } from '~/utils/site';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const html = (await Astro.slots.render('default')).replace(/<!--[\s\S]*?-->/g, '');
+const parts = html.split(/<hr\s*\/?>/);
+const en = parts.length > 1 ? (parts.pop() ?? '') : '';
+const ja = parts.join('<hr>');
+---
+
+<Fragment set:html={lang === 'en' && en.trim() ? en : ja} />

@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # 毎日0時すぎ（日本時間）に作り直す．終わった行事が「過去の開催」に移る
+  schedule:
+    - cron: '17 15 * * *'
   workflow_dispatch:
 
 permissions:

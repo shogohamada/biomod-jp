@@ -2,16 +2,16 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/site/PageHero.astro';
+import BodyPart from '~/components/site/BodyPart.astro';
 import Section from '~/components/site/Section.astro';
-import { getBody, isUpcoming, pick, symposiumDate, type Lang } from '~/utils/site';
+import { isUpcoming, pick, symposiumDate, type Lang } from '~/utils/site';
 
 const { item, lang = 'ja' } = Astro.props as { item: CollectionEntry<'symposium'>; lang?: Lang };
 const t = pick(lang);
 const { data, id } = item;
 const title = t(data.title, data.titleEn);
 const lead = t(data.excerpt, data.excerptEn);
-const body = await getBody(lang, item);
-const { Content } = await render(body);
+const { Content } = await render(item);
 const own = data.organizer === 'institute';
 const host = t(
   own ? 'CBI研究機構 生体分子デザイン研究所' : 'CBI研究機構',
@@ -69,7 +69,7 @@ const rows = [
         </a>
       )
     }
-    <div class="prose mt-10 max-w-3xl prose-headings:text-heading"><Content /></div>
+    <div class="prose mt-10 max-w-3xl prose-headings:text-heading"><BodyPart lang={lang}><Content /></BodyPart></div>
     <a href={t('/symposium/', '/en/symposium/')} class="mt-6 inline-block text-primary underline underline-offset-4">
       {t('シンポジウム一覧', 'All symposia')}
     </a>
