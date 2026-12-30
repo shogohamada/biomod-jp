@@ -42,7 +42,8 @@ export const getFooter = (lang: Lang) => ({
     { title: lang === 'ja' ? '活動' : 'Activities', links: pages[lang].slice(0, 3) },
     {
       title: lang === 'ja' ? '研究所' : 'Institute',
-      links: pages[lang].slice(3),
+      // フッターでは「ニュース」を「出版物」より先に並べる
+      links: pages[lang].slice(3).sort((a, b) => Number(b.href === '/news/') - Number(a.href === '/news/')),
     },
     {
       title: lang === 'ja' ? '関連サイト' : 'Related sites',
