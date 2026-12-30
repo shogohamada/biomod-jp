@@ -28,7 +28,7 @@ export const getHeader = (lang: Lang, alternate?: string) => ({
 });
 
 export const getFooter = (lang: Lang) => ({
-  name: lang === 'ja' ? 'CBI研究機構 生体分子デザイン研究所' : 'Biomolecular Design Institute, CBI Research Institute',
+  name: lang === 'ja' ? 'CBI研究機構 生体分子デザイン研究所' : 'Biomolecular Design Institute, CBI Society',
   address:
     lang === 'ja'
       ? '〒226-8501 神奈川県横浜市緑区長津田町4259 G3-53<br />東京科学大学 浜田研究室内<br /><a class="hover:underline" href="mailto:info@biomod.jp">info@biomod.jp</a>　045-924-5643'
