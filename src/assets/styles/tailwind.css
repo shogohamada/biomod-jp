@@ -152,3 +152,11 @@
 :lang(ja) :is(h1, h2, h3) {
   word-break: auto-phrase;
 }
+
+/* 英語版のページタイトルは，トップの研究所名と同じ書体にする */
+html:lang(en) h1:not(.wordmark) {
+  font-family: 'Montserrat Variable', sans-serif;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
