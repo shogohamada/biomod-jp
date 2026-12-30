@@ -106,6 +106,9 @@ const publicationCollection = defineCollection({
     titleEn: z.string(),
     info: z.string(),
     infoEn: z.string(),
+    /** 編集部（省略可） */
+    editors: z.string().optional(),
+    editorsEn: z.string().optional(),
     excerpt: z.string(),
     excerptEn: z.string(),
     url: z.url().optional(),
