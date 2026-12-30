@@ -35,3 +35,9 @@ export const network: Member[] = [
   { name: '野村 M. 慎一郎', nameEn: 'Shin-ichiro M. Nomura', note: '東北大学', noteEn: 'Tohoku University' },
   { name: '村田 智', nameEn: 'Satoshi Murata', note: '東北大学・アドバイザー', noteEn: 'Tohoku University, Advisor' },
 ];
+
+/** Institute Report編集部 */
+export const editors: Member[] = [
+  { name: '野村 M. 慎一郎', nameEn: 'Shin-ichiro M. Nomura', note: '東北大学', noteEn: 'Tohoku University' },
+  { name: '舟橋 久景', nameEn: 'Hisakage Funabashi', note: '広島大学', noteEn: 'Hiroshima University' },
+];

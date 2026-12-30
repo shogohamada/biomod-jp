@@ -59,6 +59,9 @@ export const getSymposia = async () => {
 export const getCompetitions = async () =>
   (await getCollection('competition')).sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf());
 
+export const getPublications = async () =>
+  (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+
 export const getFacilities = async () =>
   (await getCollection('facilities')).sort((a, b) => a.data.order - b.data.order);
 

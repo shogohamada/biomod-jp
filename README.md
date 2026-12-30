@@ -7,15 +7,16 @@ CBI研究機構 生体分子デザイン研究所のウェブサイトです．[
 
 `.md` ファイルを追加・編集して `main` に push するだけです．GitHub の画面上でも編集できます．
 
-| 更新するもの                     | 場所                                             |
-| -------------------------------- | ------------------------------------------------ |
-| ニュース                         | `src/content/news/`                              |
-| シンポジウム                     | `src/content/symposium/`（1回につき1ファイル）   |
-| コンペティションの開催記録       | `src/content/competition/`（1年につき1ファイル） |
-| 実験拠点の設備・サービス         | `src/content/facilities/`                        |
-| Japan Open の記録                | `src/content/japan-open.md`                      |
-| メンバー                         | `src/content/members.ts`                         |
-| 各ページの説明文（日本語・英語） | `src/components/site/views/`                     |
+| 更新するもの                     | 場所                                              |
+| -------------------------------- | ------------------------------------------------- |
+| ニュース                         | `src/content/news/`                               |
+| シンポジウム                     | `src/content/symposium/`（1回につき1ファイル）    |
+| コンペティションの開催記録       | `src/content/competition/`（1年につき1ファイル）  |
+| 実験拠点の設備・サービス         | `src/content/facilities/`                         |
+| 出版物                           | `src/content/publications/`（1点につき1ファイル） |
+| Japan Open の記録                | `src/content/japan-open.md`                       |
+| メンバー                         | `src/content/members.ts`                          |
+| 各ページの説明文（日本語・英語） | `src/components/site/views/`                      |
 
 ### ニュース
 

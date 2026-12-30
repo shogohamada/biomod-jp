@@ -6,6 +6,7 @@ const pages = {
     { text: '共有実験拠点ネットワーク', href: '/network/' },
     { text: 'シンポジウム', href: '/symposium/' },
     { text: 'ニュース', href: '/news/' },
+    { text: '出版物', href: '/publications/' },
     { text: '研究所について', href: '/about/' },
     { text: '参加・支援', href: '/join/' },
   ],
@@ -13,6 +14,7 @@ const pages = {
     { text: 'Competition', href: '/en/competition/' },
     { text: 'Facility Network', href: '/en/network/' },
     { text: 'Symposium', href: '/en/symposium/' },
+    { text: 'Publications', href: '/en/publications/' },
     { text: 'About', href: '/en/about/' },
     { text: 'Join & Support', href: '/en/join/' },
   ],
@@ -38,7 +40,10 @@ export const getFooter = (lang: Lang) => ({
       : 'Hamada Lab., Institute of Science Tokyo<br />G3-53, 4259 Nagatsuta-cho, Midori-ku, Yokohama, Kanagawa 226-8501, Japan<br /><a class="hover:underline" href="mailto:info@biomod.jp">info@biomod.jp</a> / +81 (0)45-924-5643',
   links: [
     { title: lang === 'ja' ? '活動' : 'Activities', links: pages[lang].slice(0, 3) },
-    { title: lang === 'ja' ? '研究所' : 'Institute', links: pages[lang].slice(3) },
+    {
+      title: lang === 'ja' ? '研究所' : 'Institute',
+      links: pages[lang].slice(3),
+    },
     {
       title: lang === 'ja' ? '関連サイト' : 'Related sites',
       links: [
