@@ -56,6 +56,9 @@ const postCollection = defineCollection({
 
     title: z.string(),
     excerpt: z.string().optional(),
+    /** 英語版の題名と説明．titleEn がある記事だけ英語版にも載せる */
+    titleEn: z.string().optional(),
+    excerptEn: z.string().optional(),
     image: z.string().optional(),
     /** Alternative text for the cover image. Leave empty for decorative stock photos. */
     imageAlt: z.string().optional(),

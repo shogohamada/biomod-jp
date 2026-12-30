@@ -1,0 +1,38 @@
+---
+import type { ImageMetadata } from 'astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import SinglePost from '~/components/blog/SinglePost.astro';
+import ToBlogLink from '~/components/blog/ToBlogLink.astro';
+import { fetchEnglishPosts } from '~/utils/blog';
+import { findImage } from '~/utils/images';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
+
+export const getStaticPaths = async () =>
+  (await fetchEnglishPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+
+const { post } = Astro.props as { post: Awaited<ReturnType<typeof fetchEnglishPosts>>[number] };
+const image = (await findImage(post.image)) as ImageMetadata | string | undefined;
+const metadata = {
+  title: post.title,
+  description: post.excerpt,
+  openGraph: {
+    type: 'article',
+    ...(image && typeof image !== 'string'
+      ? { images: [{ url: image.src, width: image.width, height: image.height }] }
+      : {}),
+  },
+};
+---
+
+<Layout lang="en" alternate={getPermalink(`news/${post.slug}`)} metadata={metadata}>
+  <Breadcrumbs
+    bar
+    hideCurrent
+    items={[{ text: 'Home', href: '/en/' }, { text: 'News', href: '/en/news/' }, { text: post.title }]}
+  />
+  <SinglePost post={{ ...post, image }} url={getCanonical(getPermalink(post.permalink, 'post'))} lang="en">
+    <Fragment set:html={post.html} />
+  </SinglePost>
+  <ToBlogLink lang="en" />
+</Layout>

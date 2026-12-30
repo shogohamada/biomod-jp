@@ -1,13 +1,14 @@
 ---
 import Image from '~/components/common/Image.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { getFormattedDate } from '~/utils/utils';
+import { getPostDate, type Lang } from '~/utils/site';
 import type { Post } from '~/types';
 
 export interface Props {
   posts: Post[];
+  lang?: Lang;
 }
-const { posts } = Astro.props;
+const { posts, lang = 'ja' } = Astro.props;
 ---
 
 <ul class="divide-y divide-gray-200 border-y border-gray-200">
@@ -17,7 +18,7 @@ const { posts } = Astro.props;
         <a href={getPermalink(post.permalink, 'post')} class="group flex items-start gap-4 sm:gap-6 py-5">
           <div class="min-w-0 flex-1">
             <time datetime={post.publishDate.toISOString()} class="text-sm text-muted">
-              {getFormattedDate(post.publishDate)}
+              {getPostDate(lang, post.publishDate)}
             </time>
             <h3 class="mt-1 text-lg font-bold leading-snug text-heading group-hover:text-primary">{post.title}</h3>
             {post.excerpt && <p class="mt-1 text-muted leading-relaxed">{post.excerpt}</p>}

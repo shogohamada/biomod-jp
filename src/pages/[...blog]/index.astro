@@ -11,6 +11,7 @@ import { getCanonical, getPermalink, getBlogPermalink } from '~/utils/permalinks
 import {
   getStaticPathsBlogPost,
   blogPostRobots,
+  fetchEnglishPosts,
   isBlogListRouteEnabled,
   isBlogCategoryRouteEnabled,
 } from '~/utils/blog';
@@ -30,6 +31,9 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { post } = Astro.props as Props;
+
+const en = (await fetchEnglishPosts()).find((p) => p.id === post.id);
+const alternate = en && getPermalink(en.permalink, 'post');
 
 const url = getCanonical(getPermalink(post.permalink, 'post'));
 const image = (await findImage(post.image)) as ImageMetadata | string | undefined;
@@ -88,7 +92,7 @@ const breadcrumbs = [
 ];
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} alternate={alternate}>
   <StructuredData slot="head" schema={articleSchema} />
   <Breadcrumbs bar hideCurrent items={breadcrumbs} />
   <SinglePost post={{ ...post, image: image }} url={url}>
