@@ -38,7 +38,15 @@ export const getFooter = (lang: Lang) => ({
       : 'Hamada Lab., Institute of Science Tokyo<br />G3-53, 4259 Nagatsuta-cho, Midori-ku, Yokohama, Kanagawa 226-8501, Japan<br /><a class="hover:underline" href="mailto:info@biomod.jp">info@biomod.jp</a> / +81 (0)45-924-5643',
   links: [
     { title: lang === 'ja' ? '活動' : 'Activities', links: pages[lang].slice(0, 3) },
-    { title: lang === 'ja' ? '研究所' : 'Institute', links: pages[lang].slice(3) },
+    {
+      title: lang === 'ja' ? '研究所' : 'Institute',
+      links: [
+        ...pages[lang].slice(3),
+        lang === 'ja'
+          ? { text: '出版物', href: '/publications/' }
+          : { text: 'Publications', href: '/en/publications/' },
+      ],
+    },
     {
       title: lang === 'ja' ? '関連サイト' : 'Related sites',
       links: [
