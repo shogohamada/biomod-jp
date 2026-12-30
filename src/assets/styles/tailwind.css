@@ -153,10 +153,14 @@
   word-break: auto-phrase;
 }
 
-/* 英語版のページタイトルは，トップの研究所名と同じ書体にする */
+/* 英語版のページタイトルと上部のメニューは，トップの研究所名と同じ書体にする */
 html:lang(en) h1:not(.wordmark) {
   font-family: 'Montserrat Variable', sans-serif;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.03em;
+}
+html:lang(en) header#header :is(nav, a) {
+  font-family: 'Montserrat Variable', sans-serif;
+  font-weight: 600;
 }
