@@ -4,6 +4,7 @@ titleEn: The Hakone Meeting on Molecular Robotics (tentative title)
 organizer: institute
 coOrganizer: 分子ロボEX
 coOrganizerEn: Molecular Robot Explorers
+coOrganizerUrl: https://molbot-ex.org/index.html
 year: 2027
 startDate: 2027-03-17
 endDate: 2027-03-18

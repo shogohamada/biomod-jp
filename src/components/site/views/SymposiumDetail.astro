@@ -13,10 +13,11 @@ const lead = t(data.excerpt, data.excerptEn);
 const body = await getBody(lang, item);
 const { Content } = await render(body);
 const own = data.organizer === 'institute';
-const hosts = t(
-  [own ? 'CBI研究機構 生体分子デザイン研究所' : 'CBI研究機構', data.coOrganizer],
-  [own ? 'Biomolecular Design Institute, CBI Society' : 'CBI Research Institute', data.coOrganizerEn]
+const host = t(
+  own ? 'CBI研究機構 生体分子デザイン研究所' : 'CBI研究機構',
+  own ? 'Biomolecular Design Institute, CBI Society' : 'CBI Research Institute'
 );
+const coHost = t(data.coOrganizer, data.coOrganizerEn);
 const rows = [
   [t('日時', 'Date'), [symposiumDate(lang, data), data.time].filter(Boolean).join(t(' ', ', '))],
   [
@@ -25,7 +26,6 @@ const rows = [
   ],
   [t('対象', 'Audience'), t(data.audience, data.audienceEn)],
   [t('参加費', 'Fee'), t(data.fee, data.feeEn)],
-  [t('主催', 'Organizers'), hosts.filter(Boolean).join(t('，', ' / '))],
 ].filter(([, v]) => v);
 ---
 
@@ -41,6 +41,20 @@ const rows = [
           </div>
         ))
       }
+      <div class:list={['grid gap-4 py-3', t('grid-cols-[5rem_1fr]', 'grid-cols-[6.5rem_1fr]')]}>
+        <dt class="font-bold text-heading">{t('主催', 'Organizers')}</dt>
+        <dd>
+          {host}{coHost && t('，', ' / ')}{
+            coHost && data.coOrganizerUrl ? (
+              <a class="text-primary underline underline-offset-4" href={data.coOrganizerUrl}>
+                {coHost}
+              </a>
+            ) : (
+              coHost
+            )
+          }
+        </dd>
+      </div>
     </dl>
     {
       data.registrationUrl && isUpcoming(item) && (
