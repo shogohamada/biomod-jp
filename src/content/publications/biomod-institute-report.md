@@ -1,7 +1,7 @@
 ---
 order: 1
-title: BIOMOD Report（仮称）
-titleEn: BIOMOD Report (tentative title)
+title: BIOMOD Institute Report（仮称）
+titleEn: BIOMOD Institute Report (tentative title)
 info: 年1回・オンライン（創刊準備中）
 infoEn: Annual, online (in preparation)
 excerpt: 研究所の一年の活動をまとめる年次刊行物です．BIOMODに参加した全チームの取り組みと大会の記録を中心に，共有実験拠点ネットワークやシンポジウムなどの活動も収録します．2026年の活動をまとめる創刊号に向けて，準備を進めています．査読付きの学術誌ではなく，活動の記録として発行します．
