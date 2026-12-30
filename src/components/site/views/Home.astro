@@ -5,6 +5,7 @@ import Section from '~/components/site/Section.astro';
 import NewsList from '~/components/site/NewsList.astro';
 import SymposiumItem from '~/components/site/SymposiumItem.astro';
 import Image from '~/components/common/Image.astro';
+import { CBIRI_URL } from '~/navigation';
 import { fetchPosts } from '~/utils/blog';
 import { formatDates, getCompetitions, getSymposia, pick, type Lang } from '~/utils/site';
 
@@ -60,7 +61,17 @@ const pillars = [
 >
   <section class="bg-[#f6f6f8]">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 pt-14 md:pt-20 pb-6">
-      <p class="font-medium text-primary">{t('CBI研究機構', 'Chem-Bio Informatics (CBI) Society, Japan')}</p>
+      <p class="font-medium text-primary">
+        {
+          lang === 'ja' ? (
+            <a class="hover:underline underline-offset-4" href={CBIRI_URL}>
+              CBI研究機構
+            </a>
+          ) : (
+            'Chem-Bio Informatics (CBI) Society, Japan'
+          )
+        }
+      </p>
       {
         lang === 'en' ? (
           <h1 class="wordmark mt-4 text-[2.5rem] md:text-7xl text-heading">

@@ -3,6 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/site/PageHero.astro';
 import Section from '~/components/site/Section.astro';
 import { pick, type Lang } from '~/utils/site';
+import { CBIRI_URL } from '~/navigation';
 import { committee, director, network } from '~/content/members';
 
 const { lang = 'ja' } = Astro.props as { lang?: Lang };
@@ -24,6 +25,12 @@ const groups = [
           'With recent advances in chemistry, biology and informatics, the de novo design and redesign of biomolecules, and the development of molecular devices and systems based on them, have become increasingly active. This emerging field is expected to lead to breakthroughs in medicine, including drug discovery, as well as in the environmental, energy and material sciences. The Biomolecular Design Institute promotes the social implementation of these technologies through broad support for research, education and industry-academia collaboration.'
         )
       }
+    </p>
+    <p class="mt-6 max-w-3xl leading-loose">
+      {t('本研究所は，', 'The Institute is part of the ')}<a
+        class="text-primary underline underline-offset-4"
+        href={CBIRI_URL}>{t('CBI研究機構', 'CBI Research Institute')}</a
+      >{t('を構成する研究所の一つです．', '.')}
     </p>
   </Section>
   <Section title={t('メンバー', 'Our team')}>

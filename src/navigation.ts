@@ -18,6 +18,9 @@ const pages = {
   ],
 };
 
+/** CBI研究機構のサイト */
+export const CBIRI_URL = 'https://cbiri.cbi-society.net/';
+
 export const getHeader = (lang: Lang, alternate?: string) => ({
   links: pages[lang],
   actions: [
@@ -40,6 +43,7 @@ export const getFooter = (lang: Lang) => ({
       title: lang === 'ja' ? '関連サイト' : 'Related sites',
       links: [
         { text: 'biomod.net', href: 'https://biomod.net/' },
+        { text: lang === 'ja' ? 'CBI研究機構' : 'CBI Research Institute', href: CBIRI_URL },
         { text: lang === 'ja' ? 'CBI学会' : 'CBI Society', href: 'https://cbi-society.org/' },
       ],
     },
