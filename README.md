@@ -42,7 +42,7 @@ tags:
 
 `src/content/symposium/2027-hakone.md` を見本にしてください．
 
-- `organizer` は，研究所の主催なら `institute`，CBI研究機構全体の主催なら `cbi` です．
+- `organizer` は，研究所の主催なら `institute`，CBI研究機構全体の主催なら `cbi` です．共同で主催する団体は `coOrganizer` と `coOrganizerEn` に書きます．
 - `startDate` を書かない間は「日程調整中」と表示されます．
 - 仮の日程には `tentative: true` を付けると「（予定）」と表示されます．確定したら行を消してください．
 - `draft: true` を付けたものはサイトに出ません．

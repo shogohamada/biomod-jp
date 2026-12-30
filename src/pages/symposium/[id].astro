@@ -16,7 +16,12 @@ const rows = [
   ['会場', data.venue ?? (isUpcoming(item) ? '調整中' : undefined)],
   ['対象', data.audience],
   ['参加費', data.fee],
-  ['主催', data.organizer === 'institute' ? 'CBI研究機構 生体分子デザイン研究所' : 'CBI研究機構'],
+  [
+    '主催',
+    [data.organizer === 'institute' ? 'CBI研究機構 生体分子デザイン研究所' : 'CBI研究機構', data.coOrganizer]
+      .filter(Boolean)
+      .join('，'),
+  ],
 ].filter(([, v]) => v);
 ---
 

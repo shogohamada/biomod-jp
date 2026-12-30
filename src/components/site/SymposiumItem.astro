@@ -12,7 +12,10 @@ const d = item.data;
 const date = symposiumDate(lang, d);
 const host =
   d.organizer === 'institute'
-    ? t('主催：生体分子デザイン研究所', 'Organized by the Biomolecular Design Institute')
+    ? t(
+        ['主催：生体分子デザイン研究所', d.coOrganizer].filter(Boolean).join('，'),
+        ['Organized by the Biomolecular Design Institute', d.coOrganizerEn].filter(Boolean).join(' and ')
+      )
     : t('主催：CBI研究機構（研究機構全体で開催）', 'Organized by the CBI Research Institute as a whole');
 ---
 

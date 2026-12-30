@@ -75,6 +75,9 @@ const symposiumCollection = defineCollection({
     titleEn: z.string(),
     /** institute: 研究所の主催 / cbi: CBI研究機構全体の主催 */
     organizer: z.enum(['institute', 'cbi']),
+    /** 研究所と共同で主催する団体（省略可） */
+    coOrganizer: z.string().optional(),
+    coOrganizerEn: z.string().optional(),
     year: z.number(),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
