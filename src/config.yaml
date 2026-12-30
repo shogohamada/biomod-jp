@@ -1,6 +1,6 @@
 site:
   name: 生体分子デザイン研究所
-  site: 'https://biomod.jp'
+  site: 'https://www.biomod.jp'
   base: '/'
   trailingSlash: true
 

@@ -1,4 +1,4 @@
-# biomod.jp
+# www.biomod.jp
 
 CBI研究機構 生体分子デザイン研究所のウェブサイトです．[Astro](https://astro.build/) と [AstroWind](https://github.com/arthelokyo/astrowind)（MIT License）で作っています．
 `main` に push すると，GitHub Actions がサイトを作成し，GitHub Pages に公開します．
@@ -57,21 +57,49 @@ npm run check   # 型と書式の検査
 npm run build
 ```
 
-## 公開前の設定（初回のみ）
+## サイトの構成
 
-2026年12月現在，公開中の biomod.jp はさくらのサーバーにあります．GitHub Pages へは次の順で移します．
+| アドレス        | 置き場所                       | 役割                                                                          |
+| --------------- | ------------------------------ | ----------------------------------------------------------------------------- |
+| `www.biomod.jp` | GitHub Pages（このリポジトリ） | サイト本体                                                                    |
+| `biomod.jp`     | さくらのサーバー               | `/competition/briefing/` の動画・PDFを配信．それ以外は `www.biomod.jp` へ転送 |
 
-1. さくらのサーバーにあるファイル一式を手元に保存する．
-2. `competition/briefing/` の動画とPDFを，`public/competition/briefing/` に同じフォルダー名・ファイル名で置く（biomod.net からリンクされています）．GitHub に置けるのは1ファイル100MBまでなので，超える動画は圧縮する．
-3. リポジトリの Settings → Pages → Source を「GitHub Actions」にしてから，`main` に取り込む．
-4. メールの設定を確認する．DNS の MX レコードが `biomod.jp` 自身を指している場合，手順5で Web の向き先を変えるとメールも届かなくなる．先に MX をメールサーバーのホスト名（さくらの初期ドメインなど）に変え，送受信を確かめる．
-5. Settings → Pages → Custom domain に `biomod.jp` を設定し，DNS の A レコードを GitHub Pages に向ける．`portal.biomod.jp` などのサブドメインは変えない．
-6. 表示とメールを確かめる．メールをさくらで使っている間は，さくらの契約を解約しない．
+動画などの大きなファイルは，このリポジトリではなく，さくらの `competition/briefing/` に置きます．`https://biomod.jp/competition/briefing/…` のURLで公開されます（`www` は付けません）．
+
+## 公開までの手順（初回のみ）
+
+順番どおりに進めてください．
+
+1. さくらの `biomod.jp` の公開フォルダーを，`.htaccess` も含めて丸ごと手元に保存する．動画や設定は GitHub に入っていません．
+2. このリポジトリの Settings → Pages → Source を「GitHub Actions」にする．
+3. 新しいサイトを `main` に取り込み，Actions の「Deploy to GitHub Pages」が成功したことを確かめる．
+4. Settings → Pages → Custom domain に `www.biomod.jp` を設定する．
+5. DNS で，`www` の CNAME を `shogohamada.github.io` にする．`www` に別のレコードがあれば置き換える．`biomod.jp` 自体，メール（MX），`portal` のレコードは変えない．
+6. `www.biomod.jp` で新しいサイトが表示されたら，Settings → Pages の「Enforce HTTPS」を有効にする．証明書の発行に最大24時間ほどかかることがある．
+7. さくらの管理画面で，www の有無を統一する転送を使っていれば外す．SSL証明書は `biomod.jp` 用を有効なままにする（`www` を含む証明書は，自動更新に失敗することがある）．
+8. さくらの公開フォルダーの `.htaccess` に，次を追記する．
+
+   ```apache
+   RewriteEngine On
+   RewriteCond %{HTTP_HOST} ^biomod\.jp$ [NC]
+   RewriteCond %{REQUEST_URI} !^/competition/briefing/
+   RewriteCond %{REQUEST_URI} !^/\.well-known/
+   RewriteRule ^(.*)$ https://www.biomod.jp/$1 [R=302,L]
+   ```
+
+9. 次を確かめる．
+   - `https://biomod.jp/` → `https://www.biomod.jp/` に移る
+   - `https://biomod.jp/winners.html` → Japan Open の結果ページが開く
+   - `https://biomod.jp/en/` → 英語版が開く
+   - `https://biomod.jp/competition/briefing/2026/2026.mp4` → 移らずに再生できる
+   - `portal.biomod.jp` とメールが，これまでどおり使える
+10. 問題がなければ，`R=302` を `R=301`（恒久的な転送）に変える．
+
+元に戻すときは，`.htaccess` に追記した行を消します．さくらの契約は続ける必要があります．
 
 ## 残している旧URL
 
 biomod.net などからリンクされているため，消さないでください．
 
-- `/winners.html`，`/japanopen/`（`public/` に転送ページと2022年の要項PDFがあります）
-- `/en/`
-- `/competition/briefing/`
+- このリポジトリ：`/winners.html`，`/japanopen/`（`public/` に転送ページと2022年の要項PDFがあります），`/en/`
+- さくら：`/competition/briefing/`
