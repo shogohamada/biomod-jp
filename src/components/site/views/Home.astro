@@ -67,9 +67,14 @@ const pillars = [
             <span class="block">Biomolecular</span> <span class="block">Design Institute</span>
           </h1>
         ) : (
-          <h1 class="mt-2 font-heading text-4xl md:text-6xl font-bold [word-break:keep-all] leading-tight text-heading">
-            <Fragment set:html="生体分子デザイン<wbr>研究所" />
-          </h1>
+          <>
+            <h1 class="mt-2 font-heading text-4xl md:text-6xl font-bold [word-break:keep-all] leading-tight text-heading">
+              <Fragment set:html="生体分子デザイン<wbr>研究所" />
+            </h1>
+            <p class="wordmark mt-2 text-xl md:text-3xl text-heading" lang="en">
+              Biomolecular Design Institute
+            </p>
+          </>
         )
       }
       <p class="mt-5 max-w-2xl text-lg leading-relaxed">
@@ -166,5 +171,8 @@ const pillars = [
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.035em;
+  }
+  p.wordmark {
+    letter-spacing: -0.015em;
   }
 </style>
