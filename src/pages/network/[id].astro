@@ -16,17 +16,7 @@ const { Content } = await render(facility);
 
 <Layout metadata={{ title: data.title, description: data.excerpt }}>
   <PageHero title={data.title} lead={data.excerpt}>
-    <p class="mt-4 text-muted">
-      {data.university}　拠点長：{data.director}
-      {
-        data.members && (
-          <>
-            <br />
-            メンバー：{data.members}
-          </>
-        )
-      }
-    </p>
+    <p class="mt-4 text-muted">{data.university}　拠点長：{data.director}</p>
   </PageHero>
   <Section tinted>
     <div class="grid gap-10 md:grid-cols-[2fr_1fr]">

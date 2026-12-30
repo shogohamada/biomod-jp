@@ -6,8 +6,6 @@ university: 東北大学
 universityEn: Tohoku University
 director: 豊田 太郎（東京大学）
 directorEn: Taro Toyota (The University of Tokyo)
-members: 野村 M. 慎一郎（東北大学）
-membersEn: Shin-ichiro M. Nomura (Tohoku University)
 excerpt: マイクロ流体デバイスの作製・通液・観察など，分子システムの統合を支援します．
 excerptEn: Fabrication, operation and observation of microfluidic devices for integrating molecular systems.
 image: ~/assets/images/network/integration.jpg
