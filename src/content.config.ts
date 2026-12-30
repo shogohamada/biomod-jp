@@ -123,11 +123,6 @@ const publicationCollection = defineCollection({
   }),
 });
 
-/** 個別ページの英語の本文．日本語版と同じファイル名で，それぞれの en/ フォルダーに置く */
-const englishCollection = defineCollection({
-  loader: glob({ pattern: '{symposium,facilities}/en/*.md', base: 'src/content' }),
-});
-
 const competitionCollection = defineCollection({
   loader: glob({ pattern: '*.md', base: 'src/content/competition' }),
   schema: z.object({
@@ -165,6 +160,5 @@ export const collections = {
   symposium: symposiumCollection,
   competition: competitionCollection,
   facilities: facilityCollection,
-  english: englishCollection,
   publications: publicationCollection,
 };

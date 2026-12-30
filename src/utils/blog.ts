@@ -139,13 +139,12 @@ export const fetchPosts = async (): Promise<Array<Post>> => {
   return _posts;
 };
 
-/** titleEn がある記事を英語版として返す．本文は，記事の最後の区切り線（---）より後の英語部分を使う */
-export const fetchEnglishPosts = async (): Promise<Array<Post & { html: string }>> => {
+/** titleEn がある記事を英語版として返す（本文の英語部分は BodyPart で取り出す） */
+export const fetchEnglishPosts = async (): Promise<Array<Post>> => {
   const posts = await Promise.all(
     (await fetchPosts()).map(async (post) => {
       const entry = await getEntry('post', post.id);
       if (!entry?.data.titleEn) return [];
-      const sections = (entry.rendered?.html ?? '').split(/<hr\s*\/?>/);
       return [
         {
           ...post,
@@ -154,7 +153,6 @@ export const fetchEnglishPosts = async (): Promise<Array<Post & { html: string }
           permalink: `en/news/${post.slug}`,
           imageAlt: undefined,
           tags: [],
-          html: sections.length > 1 ? sections[sections.length - 1] : '',
         },
       ];
     })
