@@ -5,8 +5,8 @@ const pages = {
     { text: 'コンペティション', href: '/competition/' },
     { text: '共有実験拠点ネットワーク', href: '/network/' },
     { text: 'シンポジウム', href: '/symposium/' },
-    { text: '出版物', href: '/publications/' },
     { text: 'ニュース', href: '/news/' },
+    { text: '出版物', href: '/publications/' },
     { text: '研究所について', href: '/about/' },
     { text: '参加・支援', href: '/join/' },
   ],
@@ -42,8 +42,7 @@ export const getFooter = (lang: Lang) => ({
     { title: lang === 'ja' ? '活動' : 'Activities', links: pages[lang].slice(0, 3) },
     {
       title: lang === 'ja' ? '研究所' : 'Institute',
-      // フッターでは「ニュース」を「出版物」より先に並べる
-      links: pages[lang].slice(3).sort((a, b) => Number(b.href === '/news/') - Number(a.href === '/news/')),
+      links: pages[lang].slice(3),
     },
     {
       title: lang === 'ja' ? '関連サイト' : 'Related sites',
