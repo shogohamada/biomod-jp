@@ -59,9 +59,14 @@ npm run build
 
 ## 公開前の設定（初回のみ）
 
-1. biomod.net からリンクされている `competition/briefing/` の資料を，`public/competition/briefing/` に同じ名前で置く．GitHub に置けるのは1ファイル100MBまで．
-2. リポジトリの Settings → Pages → Source を「GitHub Actions」にする．
-3. Settings → Pages → Custom domain に `biomod.jp` を設定し，DNS を GitHub Pages に向ける．メール用の MX などのレコードと，`portal.biomod.jp` などのサブドメインのレコードは変えない．
+2026年12月現在，公開中の biomod.jp はさくらのサーバーにあります．GitHub Pages へは次の順で移します．
+
+1. さくらのサーバーにあるファイル一式を手元に保存する．
+2. `competition/briefing/` の動画とPDFを，`public/competition/briefing/` に同じフォルダー名・ファイル名で置く（biomod.net からリンクされています）．GitHub に置けるのは1ファイル100MBまでなので，超える動画は圧縮する．
+3. リポジトリの Settings → Pages → Source を「GitHub Actions」にしてから，`main` に取り込む．
+4. メールの設定を確認する．DNS の MX レコードが `biomod.jp` 自身を指している場合，手順5で Web の向き先を変えるとメールも届かなくなる．先に MX をメールサーバーのホスト名（さくらの初期ドメインなど）に変え，送受信を確かめる．
+5. Settings → Pages → Custom domain に `biomod.jp` を設定し，DNS の A レコードを GitHub Pages に向ける．`portal.biomod.jp` などのサブドメインは変えない．
+6. 表示とメールを確かめる．メールをさくらで使っている間は，さくらの契約を解約しない．
 
 ## 残している旧URL
 
