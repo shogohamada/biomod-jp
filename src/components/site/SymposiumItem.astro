@@ -22,15 +22,12 @@ const host =
 <article class="border-l-4 border-primary pl-5 md:pl-7">
   <p class="font-bold text-primary">{date}</p>
   <h3 class="mt-1 text-xl md:text-2xl font-bold leading-snug text-heading">
-    {
-      lang === 'ja' ? (
-        <a class="hover:text-primary" href={`/symposium/${item.id}/`}>
-          {d.title}
-        </a>
-      ) : (
-        d.titleEn
-      )
-    }
+    <a
+      class="hover:text-primary hover:underline underline-offset-4"
+      href={t(`/symposium/${item.id}/`, `/en/symposium/${item.id}/`)}
+    >
+      {t(d.title, d.titleEn)}
+    </a>
   </h3>
   <p class="mt-2 text-sm text-muted">{host}</p>
   {t(d.venue, d.venueEn) && <p class="mt-1 text-sm text-muted">{t(d.venue, d.venueEn)}</p>}

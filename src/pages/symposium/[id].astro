@@ -1,51 +1,12 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
-import Layout from '~/layouts/PageLayout.astro';
-import PageHero from '~/components/site/PageHero.astro';
-import Section from '~/components/site/Section.astro';
-import { getSymposia, isUpcoming, symposiumDate } from '~/utils/site';
+import type { CollectionEntry } from 'astro:content';
+import SymposiumDetail from '~/components/site/views/SymposiumDetail.astro';
+import { getSymposia } from '~/utils/site';
 
 export const getStaticPaths = async () =>
   (await getSymposia()).all.map((item) => ({ params: { id: item.id }, props: { item } }));
 
 const { item } = Astro.props as { item: CollectionEntry<'symposium'> };
-const { data } = item;
-const { Content } = await render(item);
-const rows = [
-  ['日時', [symposiumDate('ja', data), data.time].filter(Boolean).join(' ')],
-  ['会場', data.venue ?? (isUpcoming(item) ? '調整中' : undefined)],
-  ['対象', data.audience],
-  ['参加費', data.fee],
-  [
-    '主催',
-    [data.organizer === 'institute' ? 'CBI研究機構 生体分子デザイン研究所' : 'CBI研究機構', data.coOrganizer]
-      .filter(Boolean)
-      .join('，'),
-  ],
-].filter(([, v]) => v);
 ---
 
-<Layout metadata={{ title: data.title, description: data.excerpt }}>
-  <PageHero title={data.title} lead={data.excerpt} />
-  <Section tinted>
-    <dl class="max-w-3xl divide-y divide-gray-300">
-      {
-        rows.map(([k, v]) => (
-          <div class="grid grid-cols-[5rem_1fr] gap-4 py-3">
-            <dt class="font-bold text-heading">{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    {
-      data.registrationUrl && isUpcoming(item) && (
-        <a href={data.registrationUrl} class="btn-primary mt-8">
-          参加申し込み
-        </a>
-      )
-    }
-    <div class="prose mt-10 max-w-3xl prose-headings:text-heading"><Content /></div>
-    <a href="/symposium/" class="mt-6 inline-block text-primary underline underline-offset-4">シンポジウム一覧</a>
-  </Section>
-</Layout>
+<SymposiumDetail item={item} />

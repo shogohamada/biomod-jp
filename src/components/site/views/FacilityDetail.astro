@@ -1,0 +1,46 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Section from '~/components/site/Section.astro';
+import Image from '~/components/common/Image.astro';
+import { getBody, pick, type Lang } from '~/utils/site';
+
+const { facility, lang = 'ja' } = Astro.props as { facility: CollectionEntry<'facilities'>; lang?: Lang };
+const t = pick(lang);
+const { data, id } = facility;
+const title = t(data.title, data.titleEn);
+const lead = t(data.excerpt, data.excerptEn);
+const { Content } = await render(await getBody(lang, facility));
+---
+
+<Layout lang={lang} alternate={t(`/en/network/${id}/`, `/network/${id}/`)} metadata={{ title, description: lead }}>
+  <PageHero title={title} lead={lead}>
+    <p class="mt-4 text-muted">
+      {t(`${data.university}　拠点長：${data.director}`, `${data.universityEn} / Director: ${data.directorEn}`)}
+    </p>
+  </PageHero>
+  <Section tinted>
+    <div class="grid gap-10 md:grid-cols-[2fr_1fr]">
+      <div class="prose max-w-none prose-headings:text-heading prose-h2:mt-0 [&_h2~h2]:mt-10">
+        <Content />
+      </div>
+      <div>
+        <Image
+          src={data.image}
+          alt=""
+          widths={[400, 800]}
+          sizes="(min-width: 768px) 300px, 100vw"
+          layout="none"
+          class="h-auto w-full rounded"
+        />
+        <a
+          href={t('/network/#contact', '/en/network/#contact')}
+          class="mt-6 inline-block text-primary underline underline-offset-4"
+        >
+          {t('利用方法とお問い合わせ', 'How to use and contact')}
+        </a>
+      </div>
+    </div>
+  </Section>
+</Layout>

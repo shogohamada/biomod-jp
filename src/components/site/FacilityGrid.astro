@@ -22,7 +22,7 @@ const facilities = await getFacilities();
           class="aspect-[8/5] w-full rounded object-cover"
         />
         <h3 class="mt-4 text-xl font-bold text-heading">
-          <a class="hover:text-primary" href={`/network/${id}/`}>
+          <a class="hover:text-primary" href={`${t('', '/en')}/network/${id}/`}>
             {t(data.title, data.titleEn)}
           </a>
         </h3>
@@ -30,8 +30,8 @@ const facilities = await getFacilities();
           {t(`${data.university}　拠点長：${data.director}`, `${data.universityEn} / Director: ${data.directorEn}`)}
         </p>
         <p class="mt-2 leading-relaxed">{t(data.excerpt, data.excerptEn)}</p>
-        <a class="mt-2 inline-block text-primary underline underline-offset-4" href={`/network/${id}/`}>
-          {t('設備とサービスを見る', 'Equipment and services (Japanese)')}
+        <a class="mt-2 inline-block text-primary underline underline-offset-4" href={`${t('', '/en')}/network/${id}/`}>
+          {t('設備とサービスを見る', 'Equipment and services')}
         </a>
       </li>
     ))

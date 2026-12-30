@@ -13,7 +13,9 @@ tentative: true
 # venue: 会場名
 # venueEn: Venue
 # audience: 対象
+# audienceEn: Audience
 # fee: 参加費
+# feeEn: Fee
 # registrationUrl: https://
 excerpt: 分子ロボティクスやDNA材料をテーマとするミーティングを企画しています．会場・プログラム・参加方法は，決まり次第このページでお知らせします．
 excerptEn: A meeting on molecular robotics and DNA materials is being planned. The venue, program and registration details will be announced on this page.

@@ -45,6 +45,7 @@ tags:
 - `organizer` は，研究所の主催なら `institute`，CBI研究機構全体の主催なら `cbi` です．共同で主催する団体は `coOrganizer` と `coOrganizerEn` に書きます．
 - `startDate` を書かない間は「日程調整中」と表示されます．
 - 仮の日程には `tentative: true` を付けると「（予定）」と表示されます．確定したら行を消してください．
+- 個別ページの本文は `---` の下に書きます．英語版の本文は，`src/content/symposium/en/` に同じファイル名で置きます（拠点は `src/content/facilities/en/`）．日本語版を直したら，英語版も合わせて直してください．
 - `draft: true` を付けたものはサイトに出ません．
 - 「開催予定」と「過去の開催」は，サイト作成時の日付で分かれます．開催後に更新がないときは，Actions の「Deploy to GitHub Pages」を手動で実行すると切り替わります．
 

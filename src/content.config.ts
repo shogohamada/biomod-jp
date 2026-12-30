@@ -87,12 +87,19 @@ const symposiumCollection = defineCollection({
     venue: z.string().optional(),
     venueEn: z.string().optional(),
     audience: z.string().optional(),
+    audienceEn: z.string().optional(),
     fee: z.string().optional(),
+    feeEn: z.string().optional(),
     registrationUrl: z.url().optional(),
     excerpt: z.string(),
     excerptEn: z.string(),
     draft: z.boolean().default(false),
   }),
+});
+
+/** 個別ページの英語の本文．日本語版と同じファイル名で，それぞれの en/ フォルダーに置く */
+const englishCollection = defineCollection({
+  loader: glob({ pattern: '{symposium,facilities}/en/*.md', base: 'src/content' }),
 });
 
 const competitionCollection = defineCollection({
@@ -132,4 +139,5 @@ export const collections = {
   symposium: symposiumCollection,
   competition: competitionCollection,
   facilities: facilityCollection,
+  english: englishCollection,
 };

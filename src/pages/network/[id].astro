@@ -1,41 +1,12 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
-import Layout from '~/layouts/PageLayout.astro';
-import PageHero from '~/components/site/PageHero.astro';
-import Section from '~/components/site/Section.astro';
-import Image from '~/components/common/Image.astro';
+import type { CollectionEntry } from 'astro:content';
+import FacilityDetail from '~/components/site/views/FacilityDetail.astro';
 import { getFacilities } from '~/utils/site';
 
 export const getStaticPaths = async () =>
   (await getFacilities()).map((facility) => ({ params: { id: facility.id }, props: { facility } }));
 
 const { facility } = Astro.props as { facility: CollectionEntry<'facilities'> };
-const { data } = facility;
-const { Content } = await render(facility);
 ---
 
-<Layout metadata={{ title: data.title, description: data.excerpt }}>
-  <PageHero title={data.title} lead={data.excerpt}>
-    <p class="mt-4 text-muted">{data.university}　拠点長：{data.director}</p>
-  </PageHero>
-  <Section tinted>
-    <div class="grid gap-10 md:grid-cols-[2fr_1fr]">
-      <div class="prose max-w-none prose-headings:text-heading prose-h2:mt-0 [&_h2~h2]:mt-10">
-        <Content />
-      </div>
-      <div>
-        <Image
-          src={data.image}
-          alt=""
-          widths={[400, 800]}
-          sizes="(min-width: 768px) 300px, 100vw"
-          layout="none"
-          class="h-auto w-full rounded"
-        />
-        <a href="/network/#contact" class="mt-6 inline-block text-primary underline underline-offset-4">
-          利用方法とお問い合わせ
-        </a>
-      </div>
-    </div>
-  </Section>
-</Layout>
+<FacilityDetail facility={facility} />

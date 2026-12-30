@@ -24,7 +24,12 @@ export interface Props {
   alternate?: string;
 }
 
-const { metadata = {}, lang = 'ja', alternate } = Astro.props;
+const { lang = 'ja', alternate } = Astro.props;
+let { metadata = {} } = Astro.props;
+// 英語ページのタイトルには，英語の研究所名を付ける
+if (lang === 'en' && metadata.title && !metadata.ignoreTitleTemplate) {
+  metadata = { ...metadata, title: `${metadata.title} — Biomolecular Design Institute`, ignoreTitleTemplate: true };
+}
 const { textDirection } = I18N;
 const other = lang === 'ja' ? 'en' : 'ja';
 ---
