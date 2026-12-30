@@ -5,16 +5,17 @@ import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/blog/Tags.astro';
 
 import { getPermalink } from '~/utils/permalinks';
-import { getFormattedDate } from '~/utils/utils';
+import { getPostDate, type Lang } from '~/utils/site';
 
 import type { Post } from '~/types';
 
 export interface Props {
   post: Post;
   url: string | URL;
+  lang?: Lang;
 }
 
-const { post } = Astro.props;
+const { post, lang = 'ja' } = Astro.props;
 ---
 
 <section class="py-8 sm:py-16 lg:py-20 mx-auto">
@@ -24,7 +25,7 @@ const { post } = Astro.props;
         <p>
           <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
           <time datetime={post.publishDate.toISOString()} class="inline-block"
-            >{getFormattedDate(post.publishDate)}</time
+            >{getPostDate(lang, post.publishDate)}</time
           >
           {
             post.updateDate && post.updateDate.getTime() !== post.publishDate.getTime() && (
@@ -32,7 +33,8 @@ const { post } = Astro.props;
                 {' '}
                 ·{' '}
                 <span class="inline-block">
-                  更新 <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
+                  {lang === 'en' ? 'Updated' : '更新'}{' '}
+                  <time datetime={post.updateDate.toISOString()}>{getPostDate(lang, post.updateDate)}</time>
                 </span>
               </>
             )

@@ -14,6 +14,7 @@ const pages = {
     { text: 'Competition', href: '/en/competition/' },
     { text: 'Facility Network', href: '/en/network/' },
     { text: 'Symposium', href: '/en/symposium/' },
+    { text: 'News', href: '/en/news/' },
     { text: 'Publications', href: '/en/publications/' },
     { text: 'About', href: '/en/about/' },
     { text: 'Join & Support', href: '/en/join/' },

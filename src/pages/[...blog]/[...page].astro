@@ -22,7 +22,7 @@ const metadata = {
 };
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} alternate={currentPage === 1 ? '/en/news/' : undefined}>
   <PageHero title="ニュース" lead="研究所からのお知らせと活動報告です．" />
   <div class="mx-auto max-w-5xl px-4 sm:px-6 pb-20">
     <NewsList posts={page.data} />

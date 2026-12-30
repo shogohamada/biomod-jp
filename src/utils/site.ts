@@ -1,5 +1,6 @@
 import { getCollection, getEntry } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { getFormattedDate } from './utils';
 
 export type Lang = 'ja' | 'en';
 
@@ -25,6 +26,12 @@ export const formatDates = (lang: Lang, start: Date, end?: Date): string => {
   if (single) return `${y}年${m + 1}月${d}日（${WEEKDAYS[start.getUTCDay()]}）`;
   return m === m2 ? `${y}年${m + 1}月${d}日〜${d2}日` : `${y}年${m + 1}月${d}日〜${m2 + 1}月${d2}日`;
 };
+
+/** ニュースの日付の表記（日本時間） */
+export const getPostDate = (lang: Lang, date: Date): string =>
+  lang === 'en'
+    ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'Asia/Tokyo' }).format(date)
+    : getFormattedDate(date);
 
 type Symposium = CollectionEntry<'symposium'>;
 

@@ -1,0 +1,16 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import NewsList from '~/components/site/NewsList.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import { fetchEnglishPosts } from '~/utils/blog';
+
+const posts = await fetchEnglishPosts();
+const lead = 'Announcements and reports from the Institute.';
+---
+
+<Layout lang="en" alternate="/news/" metadata={{ title: 'News', description: lead }}>
+  <PageHero title="News" lead={lead} />
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 pb-20">
+    <NewsList posts={posts} lang="en" />
+  </div>
+</Layout>
