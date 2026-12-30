@@ -81,6 +81,9 @@ const symposiumCollection = defineCollection({
     /** 研究所と共同で主催する団体（省略可） */
     coOrganizer: z.string().optional(),
     coOrganizerEn: z.string().optional(),
+    coOrganizerUrl: z.url().optional(),
+    /** true なら，共同主催の団体を先に書く */
+    coOrganizerFirst: z.boolean().optional(),
     year: z.number(),
     startDate: z.date().optional(),
     endDate: z.date().optional(),

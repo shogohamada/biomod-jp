@@ -152,3 +152,38 @@
 :lang(ja) :is(h1, h2, h3) {
   word-break: auto-phrase;
 }
+
+/* 英語版の書体：見出しと上部のメニューは，トップの研究所名と同じ Montserrat，本文は Source Sans 3 */
+html:lang(en) {
+  --font-sans: 'Source Sans 3 Variable', var(--aw-font-sans), sans-serif;
+  --font-heading: 'Montserrat Variable', var(--aw-font-sans), sans-serif;
+}
+html:lang(en) body {
+  font-family: var(--font-sans);
+}
+html:lang(en) :is(h1, h2, h3):not(.wordmark),
+html:lang(en) header#header :is(nav, a) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+html:lang(en) h1:not(.wordmark) {
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+html:lang(en) :is(h2, h3) {
+  letter-spacing: -0.02em;
+}
+/* Source Sans 3 は字面が小さいので，本文の文字を少し大きくする */
+html:lang(en) :is(main, footer) {
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  font-size: 1.0625rem;
+}
+html:lang(en) .prose {
+  font-size: inherit;
+}
+/* 日本語向けに広くとった行間を，英文に合わせて詰める */
+html:lang(en) main .leading-loose {
+  line-height: 1.65;
+}
