@@ -78,7 +78,7 @@ const pillars = [
           </h1>
         ) : (
           <>
-            <h1 class="mt-2 font-heading text-4xl md:text-6xl font-bold [word-break:keep-all] leading-tight text-heading">
+            <h1 class="name-ja mt-2 text-4xl md:text-[3.375rem] [word-break:keep-all] leading-tight text-heading">
               <Fragment set:html="生体分子デザイン<wbr>研究所" />
             </h1>
             <p class="wordmark mt-2 text-xl md:text-3xl text-heading" lang="en">
@@ -176,6 +176,18 @@ const pillars = [
 </Layout>
 
 <style>
+  /* 研究所名の11文字だけを取り出した Zen Kaku Gothic New（Medium）．名称を変えるときは作り直す */
+  @font-face {
+    font-family: 'Institute Name JA';
+    src: url('~/assets/fonts/institute-name-ja.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+  }
+  .name-ja {
+    font-family: 'Institute Name JA', var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
   .wordmark {
     font-family: 'Montserrat Variable', sans-serif;
     font-weight: 600;
