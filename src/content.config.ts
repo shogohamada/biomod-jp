@@ -78,6 +78,8 @@ const symposiumCollection = defineCollection({
     year: z.number(),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
+    /** true の間は，日程に「予定」と付ける */
+    tentative: z.boolean().default(false),
     time: z.string().optional(),
     venue: z.string().optional(),
     venueEn: z.string().optional(),

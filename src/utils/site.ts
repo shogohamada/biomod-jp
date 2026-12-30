@@ -36,11 +36,24 @@ export const isUpcoming = ({ data }: Symposium): boolean => {
   return last.toISOString().slice(0, 10) >= today;
 };
 
+/** シンポジウムの日程の表記（仮日程・日程未定を含む） */
+export const symposiumDate = (lang: Lang, d: Symposium['data']): string => {
+  if (!d.startDate) return lang === 'en' ? `${d.year} (date to be announced)` : `${d.year}年（日程調整中）`;
+  const date = formatDates(lang, d.startDate, d.endDate);
+  if (!d.tentative) return date;
+  return lang === 'en' ? `${date} (tentative)` : `${date}（予定）`;
+};
+
 export const getSymposia = async () => {
   const all = (await getCollection('symposium', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.year - a.data.year || (b.data.startDate?.valueOf() ?? 0) - (a.data.startDate?.valueOf() ?? 0)
   );
-  return { all, upcoming: all.filter(isUpcoming).reverse(), past: all.filter((s) => !isUpcoming(s)) };
+  // 開催予定は近い順．日程未定のものは最後に置く
+  const time = (s: Symposium) => s.data.startDate?.valueOf() ?? Infinity;
+  const upcoming = all
+    .filter(isUpcoming)
+    .sort((a, b) => (time(a) === time(b) ? a.data.year - b.data.year : time(a) - time(b)));
+  return { all, upcoming, past: all.filter((s) => !isUpcoming(s)) };
 };
 
 export const getCompetitions = async () =>

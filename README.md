@@ -40,10 +40,12 @@ tags:
 
 ### シンポジウム
 
-`src/content/symposium/2027.md` を見本にしてください．
+`src/content/symposium/2027-hakone.md` を見本にしてください．
 
 - `organizer` は，研究所の主催なら `institute`，CBI研究機構全体の主催なら `cbi` です．
 - `startDate` を書かない間は「日程調整中」と表示されます．
+- 仮の日程には `tentative: true` を付けると「（予定）」と表示されます．確定したら行を消してください．
+- `draft: true` を付けたものはサイトに出ません．
 - 「開催予定」と「過去の開催」は，サイト作成時の日付で分かれます．開催後に更新がないときは，Actions の「Deploy to GitHub Pages」を手動で実行すると切り替わります．
 
 ## 手元での確認

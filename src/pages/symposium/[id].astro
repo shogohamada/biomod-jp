@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/site/PageHero.astro';
 import Section from '~/components/site/Section.astro';
-import { formatDates, getSymposia, isUpcoming } from '~/utils/site';
+import { getSymposia, isUpcoming, symposiumDate } from '~/utils/site';
 
 export const getStaticPaths = async () =>
   (await getSymposia()).all.map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -12,12 +12,7 @@ const { item } = Astro.props as { item: CollectionEntry<'symposium'> };
 const { data } = item;
 const { Content } = await render(item);
 const rows = [
-  [
-    '日時',
-    data.startDate
-      ? `${formatDates('ja', data.startDate, data.endDate)} ${data.time ?? ''}`
-      : `${data.year}年（日程調整中）`,
-  ],
+  ['日時', [symposiumDate('ja', data), data.time].filter(Boolean).join(' ')],
   ['会場', data.venue ?? (isUpcoming(item) ? '調整中' : undefined)],
   ['対象', data.audience],
   ['参加費', data.fee],
