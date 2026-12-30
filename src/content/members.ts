@@ -18,11 +18,12 @@ export const committee: Member[] = [
   { name: 'Víctor Rodríguez García', note: 'メキシコ', noteEn: 'Mexico' },
 ];
 
-/** 実験ネットワーク 拠点長 */
-export const directors: Member[] = [
-  { name: '豊田 太郎', nameEn: 'Taro Toyota', note: '東京大学', noteEn: 'The University of Tokyo' },
-  { name: '村山 恵司', nameEn: 'Keiji Murayama', note: '名古屋大学', noteEn: 'Nagoya University' },
-  { name: '松浦 和則', nameEn: 'Kazunori Matsuura', note: '鳥取大学', noteEn: 'Tottori University' },
-  { name: '葛谷 明紀', nameEn: 'Akinori Kuzuya', note: '関西大学', noteEn: 'Kansai University' },
+/** 実験ネットワーク */
+export const network: Member[] = [
+  { name: '豊田 太郎', nameEn: 'Taro Toyota', note: '東京大学・拠点長', noteEn: 'The University of Tokyo, Director' },
+  { name: '村山 恵司', nameEn: 'Keiji Murayama', note: '名古屋大学・拠点長', noteEn: 'Nagoya University, Director' },
+  { name: '松浦 和則', nameEn: 'Kazunori Matsuura', note: '鳥取大学・拠点長', noteEn: 'Tottori University, Director' },
+  { name: '葛谷 明紀', nameEn: 'Akinori Kuzuya', note: '関西大学・拠点長', noteEn: 'Kansai University, Director' },
+  { name: '野村 M. 慎一郎', nameEn: 'Shin-ichiro M. Nomura', note: '東北大学', noteEn: 'Tohoku University' },
   { name: '村田 智', nameEn: 'Satoshi Murata', note: '東北大学・アドバイザー', noteEn: 'Tohoku University, Advisor' },
 ];

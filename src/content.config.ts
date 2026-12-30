@@ -116,6 +116,9 @@ const facilityCollection = defineCollection({
     universityEn: z.string(),
     director: z.string(),
     directorEn: z.string(),
+    /** 拠点長以外のメンバー（省略可） */
+    members: z.string().optional(),
+    membersEn: z.string().optional(),
     excerpt: z.string(),
     excerptEn: z.string(),
     image: z.string(),

@@ -28,6 +28,12 @@ const facilities = await getFacilities();
         </h3>
         <p class="mt-1 text-sm text-muted">
           {t(`${data.university}　拠点長：${data.director}`, `${data.universityEn} / Director: ${data.directorEn}`)}
+          {data.members && (
+            <>
+              <br />
+              {t(`メンバー：${data.members}`, `Member: ${data.membersEn ?? data.members}`)}
+            </>
+          )}
         </p>
         <p class="mt-2 leading-relaxed">{t(data.excerpt, data.excerptEn)}</p>
         <a class="mt-2 inline-block text-primary underline underline-offset-4" href={`/network/${id}/`}>
