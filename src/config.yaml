@@ -1,0 +1,69 @@
+site:
+  name: 生体分子デザイン研究所
+  site: 'https://www.biomod.jp'
+  base: '/'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 生体分子デザイン研究所 – Biomolecular Design Institute
+    template: '%s — 生体分子デザイン研究所'
+  description: CBI研究機構 生体分子デザイン研究所（BIOMOD Institute）は，コンペティション・共有実験拠点ネットワーク・シンポジウムを柱に，生体分子デザイン分野の研究・教育・産学連携を支援しています．
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 生体分子デザイン研究所
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    handle: '@biomod'
+    site: '@biomod'
+    cardType: summary_large_image
+
+i18n:
+  language: ja
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: true
+    postsPerPage: 10
+
+    post:
+      isEnabled: true
+      permalink: '/news/%slug%'
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'news'
+      robots:
+        index: true
+
+    category:
+      isEnabled: false
+      pathname: 'news/category'
+      robots:
+        index: false
+
+    tag:
+      isEnabled: false
+      pathname: 'news/tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: false
+    relatedPostsCount: 0
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: 'G-N1VCDDF1FZ'
+
+ui:
+  theme: 'light:only'

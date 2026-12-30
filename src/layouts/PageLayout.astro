@@ -1,0 +1,25 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/widgets/Header.astro';
+import Footer from '~/components/widgets/Footer.astro';
+import { getHeader, getFooter } from '~/navigation';
+import type { MetaData } from '~/types';
+import type { Lang } from '~/utils/site';
+
+export interface Props {
+  metadata?: MetaData;
+  lang?: Lang;
+  alternate?: string;
+}
+
+const { metadata, lang = 'ja', alternate } = Astro.props;
+---
+
+<Layout metadata={metadata} lang={lang} alternate={alternate}>
+  <slot name="head" slot="head" />
+  <Header {...getHeader(lang, alternate)} isSticky position="right" homeHref={lang === 'en' ? '/en/' : '/'} />
+  <main class="flex-1">
+    <slot />
+  </main>
+  <Footer {...getFooter(lang)} />
+</Layout>

@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SymposiumDetail from '~/components/site/views/SymposiumDetail.astro';
+import { getSymposia } from '~/utils/site';
+
+export const getStaticPaths = async () =>
+  (await getSymposia()).all.map((item) => ({ params: { id: item.id }, props: { item } }));
+
+const { item } = Astro.props as { item: CollectionEntry<'symposium'> };
+---
+
+<SymposiumDetail item={item} lang="en" />

@@ -1,0 +1,189 @@
+---
+import '@fontsource-variable/montserrat/wght.css';
+import Layout from '~/layouts/PageLayout.astro';
+import Section from '~/components/site/Section.astro';
+import NewsList from '~/components/site/NewsList.astro';
+import SymposiumItem from '~/components/site/SymposiumItem.astro';
+import Image from '~/components/common/Image.astro';
+import { CBIRI_URL } from '~/navigation';
+import { fetchPosts } from '~/utils/blog';
+import { formatDates, getCompetitions, getSymposia, pick, type Lang } from '~/utils/site';
+
+const { lang = 'ja' } = Astro.props as { lang?: Lang };
+const t = pick(lang);
+const base = t('', '/en');
+const posts = (await fetchPosts()).slice(0, 4);
+const [latest] = await getCompetitions();
+const next = (await getSymposia()).upcoming[0];
+
+const pillars = [
+  {
+    href: `${base}/competition/`,
+    image: '~/assets/images/jamboree/photo-3.jpg',
+    title: t('コンペティション', 'Competition'),
+    text: t(
+      '大学対抗の「国際分子ロボコン」BIOMODを主催し，世界の学生の挑戦を支えています．',
+      'We organize BIOMOD, the international biomolecular design competition for undergraduate teams.'
+    ),
+  },
+  {
+    href: `${base}/network/`,
+    image: '~/assets/images/network/integration.jpg',
+    title: t('共有実験拠点ネットワーク', 'Shared Experiment Facility Network'),
+    text: t(
+      '大学の垣根を越えた共有実験拠点を通じて，研究と産学連携を支援します．',
+      'Shared facilities across four universities support research and industry-academia collaboration.'
+    ),
+  },
+  {
+    href: `${base}/symposium/`,
+    image: '~/assets/images/jamboree/photo-5.jpg',
+    title: t('シンポジウム', 'Symposium'),
+    text: t(
+      '本分野に関連した研究者，企業，学生が集い，議論する場を作っています．',
+      'We bring together researchers, companies and students in the field for discussion.'
+    ),
+  },
+];
+---
+
+<Layout
+  lang={lang}
+  alternate={t('/en/', '/')}
+  metadata={{
+    title: t('生体分子デザイン研究所 – Biomolecular Design Institute', 'Biomolecular Design Institute, Japan'),
+    ignoreTitleTemplate: true,
+    description: t(
+      undefined,
+      'The Biomolecular Design Institute (BIOMOD Institute), CBI Society, Japan, supports biomolecular design through a competition, a facility network and symposia.'
+    ),
+  }}
+>
+  <section class="bg-[#f6f6f8]">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 pt-14 md:pt-20 pb-6">
+      <p class="font-medium text-primary">
+        {
+          lang === 'ja' ? (
+            <a class="hover:underline underline-offset-4" href={CBIRI_URL}>
+              CBI研究機構
+            </a>
+          ) : (
+            'Chem-Bio Informatics (CBI) Society, Japan'
+          )
+        }
+      </p>
+      {
+        lang === 'en' ? (
+          <h1 class="wordmark mt-4 text-[2.5rem] md:text-7xl text-heading">
+            <span class="block">Biomolecular</span> <span class="block">Design Institute</span>
+          </h1>
+        ) : (
+          <>
+            <h1 class="mt-2 font-heading text-4xl md:text-6xl font-bold [word-break:keep-all] leading-tight text-heading">
+              <Fragment set:html="生体分子デザイン<wbr>研究所" />
+            </h1>
+            <p class="wordmark mt-2 text-xl md:text-3xl text-heading" lang="en">
+              Biomolecular Design Institute
+            </p>
+          </>
+        )
+      }
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed">
+        {
+          t(
+            '生体分子デザインとそれを利用したシステム構築に関する研究・教育・産学連携を広く支援し，関連技術の社会実装を目指します．',
+            'We broadly support research, education and industry-academia collaboration in biomolecular design and the systems built with it, and promote the social implementation of these technologies.'
+          )
+        }
+      </p>
+    </div>
+    <Image
+      src="~/assets/images/jamboree/2024-hero.jpg"
+      alt={t('BIOMOD 2024 ジャンボリーの参加者', 'Participants of the BIOMOD 2024 Jamboree')}
+      widths={[640, 1200, 1800, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      layout="none"
+      class="mx-auto block w-full max-w-[2000px] h-56 sm:h-auto object-cover object-bottom"
+    />
+  </section>
+
+  <Section title={t('3つの活動', 'What we do')}>
+    <ul class="grid gap-10 md:grid-cols-3 md:gap-8">
+      {
+        pillars.map((p) => (
+          <li>
+            <a href={p.href} class="group block">
+              <Image
+                src={p.image}
+                alt=""
+                width={600}
+                height={400}
+                widths={[400, 600, 900]}
+                sizes="(min-width: 768px) 320px, 100vw"
+                layout="none"
+                class="aspect-[3/2] w-full rounded object-cover"
+              />
+              <h3 class="mt-4 text-xl font-bold text-heading group-hover:text-primary">{p.title}</h3>
+              <p class="mt-2 leading-relaxed">{p.text}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {
+    next && (
+      <Section title={t('次の行事', 'Upcoming')} tinted>
+        <SymposiumItem item={next} lang={lang} />
+      </Section>
+    )
+  }
+
+  {
+    lang === 'ja' ? (
+      <Section title="ニュース">
+        <NewsList posts={posts} />
+        <a href="/news/" class="mt-6 inline-block text-primary underline underline-offset-4">
+          ニュース一覧
+        </a>
+      </Section>
+    ) : (
+      <Section title="Latest competition">
+        <h3 class="text-xl font-bold text-heading">{latest.data.title}</h3>
+        <p class="mt-2 leading-relaxed">
+          {formatDates('en', latest.data.startDate, latest.data.endDate)}, {latest.data.venueEn}. {latest.data.scaleEn}.
+        </p>
+        <a href="/en/competition/" class="mt-3 inline-block text-primary underline underline-offset-4">
+          Competition history
+        </a>
+      </Section>
+    )
+  }
+
+  <Section title={t('研究所に参加・支援する', 'Join and support us')} tinted>
+    <p class="max-w-3xl leading-relaxed">
+      {
+        t(
+          'コンペティションへの出場，共有実験拠点ネットワークへの入会，協賛・寄付を受け付けています．',
+          'Enter the competition as a team, become a network member, or support us through sponsorship and donations.'
+        )
+      }
+    </p>
+    <a href={`${base}/join/`} class="btn-primary mt-6">{t('参加・支援の方法', 'How to join')}</a>
+  </Section>
+</Layout>
+
+<style>
+  .wordmark {
+    font-family: 'Montserrat Variable', sans-serif;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  p.wordmark {
+    letter-spacing: -0.015em;
+  }
+</style>

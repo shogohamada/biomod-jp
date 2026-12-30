@@ -1,0 +1,57 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Section from '~/components/site/Section.astro';
+import { getBody, isUpcoming, pick, symposiumDate, type Lang } from '~/utils/site';
+
+const { item, lang = 'ja' } = Astro.props as { item: CollectionEntry<'symposium'>; lang?: Lang };
+const t = pick(lang);
+const { data, id } = item;
+const title = t(data.title, data.titleEn);
+const lead = t(data.excerpt, data.excerptEn);
+const body = await getBody(lang, item);
+const { Content } = await render(body);
+const own = data.organizer === 'institute';
+const hosts = t(
+  [own ? 'CBI研究機構 生体分子デザイン研究所' : 'CBI研究機構', data.coOrganizer],
+  [own ? 'Biomolecular Design Institute, CBI Society' : 'CBI Research Institute', data.coOrganizerEn]
+);
+const rows = [
+  [t('日時', 'Date'), [symposiumDate(lang, data), data.time].filter(Boolean).join(t(' ', ', '))],
+  [
+    t('会場', 'Venue'),
+    t(data.venue, data.venueEn ?? data.venue) ?? (isUpcoming(item) ? t('調整中', 'To be announced') : undefined),
+  ],
+  [t('対象', 'Audience'), t(data.audience, data.audienceEn)],
+  [t('参加費', 'Fee'), t(data.fee, data.feeEn)],
+  [t('主催', 'Organizers'), hosts.filter(Boolean).join(t('，', ' / '))],
+].filter(([, v]) => v);
+---
+
+<Layout lang={lang} alternate={t(`/en/symposium/${id}/`, `/symposium/${id}/`)} metadata={{ title, description: lead }}>
+  <PageHero title={title} lead={lead} />
+  <Section tinted>
+    <dl class="max-w-3xl divide-y divide-gray-300">
+      {
+        rows.map(([k, v]) => (
+          <div class:list={['grid gap-4 py-3', t('grid-cols-[5rem_1fr]', 'grid-cols-[6.5rem_1fr]')]}>
+            <dt class="font-bold text-heading">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    {
+      data.registrationUrl && isUpcoming(item) && (
+        <a href={data.registrationUrl} class="btn-primary mt-8">
+          {t('参加申し込み', 'Register')}
+        </a>
+      )
+    }
+    <div class="prose mt-10 max-w-3xl prose-headings:text-heading"><Content /></div>
+    <a href={t('/symposium/', '/en/symposium/')} class="mt-6 inline-block text-primary underline underline-offset-4">
+      {t('シンポジウム一覧', 'All symposia')}
+    </a>
+  </Section>
+</Layout>

@@ -1,0 +1,113 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Section from '~/components/site/Section.astro';
+import Image from '~/components/common/Image.astro';
+import { formatDates, getCompetitions, pick, type Lang } from '~/utils/site';
+
+const { lang = 'ja' } = Astro.props as { lang?: Lang };
+const t = pick(lang);
+const editions = await getCompetitions();
+const title = t('コンペティション', 'Competition');
+const lead = t(
+  '大学対抗の「国際分子ロボコン」，国際生体分子デザインコンペティション BIOMOD を主催・運営しています．',
+  'We organize BIOMOD, the International Biomolecular Design Competition for undergraduate students.'
+);
+---
+
+<Layout lang={lang} alternate={t('/en/competition/', '/competition/')} metadata={{ title, description: lead }}>
+  <PageHero title={title} lead={lead}>
+    <a href="https://biomod.net/" class="btn-primary mt-8">
+      {t('大会公式サイト biomod.net（英語）', 'Official site: biomod.net')}
+    </a>
+  </PageHero>
+
+  <Section title={t('BIOMODとは', 'About BIOMOD')} tinted>
+    <div class="max-w-3xl space-y-4 leading-relaxed">
+      <p>
+        {
+          t(
+            '学部生のチームが，DNAやタンパク質などの生体分子からなるシステムを自ら考え，設計し，つくります．成果はウェブサイト，動画，最終発表会（ジャンボリー）でのプレゼンテーションで競います．',
+            'Teams of undergraduates conceive, design and build systems made of biomolecules such as DNA and proteins. They are judged on a website, a video and a presentation at the final event, the Jamboree.'
+          )
+        }
+      </p>
+      <p>
+        {
+          t(
+            '2011年，Shawn Douglas博士の呼びかけのもと米ハーバード大学Wyss研究所で始まり，2016年からはカリフォルニア大学サンフランシスコ校で開催されました．コロナ禍の間は国内でオンラインの BIOMOD Japan Open を実施し，2023年に，浜田省吾（現 本研究所所長）が大会実行委員長を務め，東京工業大学で国際大会を再開しました．2024年に米国 BIOMOD Foundation から本研究所へ運営を移行し，以後は本研究所が主催しています．',
+            'BIOMOD was launched in 2011 by Dr. Shawn Douglas at the Wyss Institute, Harvard University, and moved to the University of California, San Francisco in 2016. During the pandemic, BIOMOD Japan Open was held online in Japan. The international competition resumed in 2023 at Tokyo Institute of Technology, with Shogo Hamada (now Director of our Institute) as chair of the organizing committee. In 2024, its operation was transferred from the U.S.-based BIOMOD Foundation to our Institute.'
+          )
+        }
+      </p>
+      <p>
+        {
+          t(
+            'これまでに世界15カ国以上から，通算1400名を超える学部生が参加しています．',
+            'More than 1,400 undergraduates from over 15 countries have taken part so far.'
+          )
+        }
+      </p>
+    </div>
+  </Section>
+
+  <Section title={t('開催記録', 'Past competitions')}>
+    <ol class="space-y-14">
+      {
+        editions.map(({ data }) => (
+          <li class="grid gap-6 md:grid-cols-2 md:gap-10">
+            {data.image && (
+              <Image
+                src={data.image}
+                alt={t(`${data.title} の集合写真`, `Group photo of ${data.title}`)}
+                widths={[400, 800, 1200]}
+                sizes="(min-width: 768px) 480px, 100vw"
+                layout="none"
+                class="w-full h-auto rounded"
+              />
+            )}
+            <div>
+              <h3 class="text-xl font-bold text-heading">{data.title}</h3>
+              <p class="mt-2 text-muted leading-relaxed">
+                {formatDates(lang, data.startDate, data.endDate)}
+                <br />
+                {t(data.venue, data.venueEn)}
+                {data.scale && (
+                  <>
+                    <br />
+                    {t(data.scale, data.scaleEn)}
+                  </>
+                )}
+              </p>
+              <h4 class="mt-4 font-bold text-heading">{t('総合順位', 'Grand Prize standings')}</h4>
+              <ol class="mt-1 list-decimal pl-5 leading-relaxed">
+                {data.winners.map((w) => (
+                  <li>
+                    {w.team} <span class="text-sm text-muted">{w.affiliation}</span>
+                  </li>
+                ))}
+              </ol>
+              {data.resultsUrl && (
+                <a class="mt-3 inline-block text-primary underline underline-offset-4" href={data.resultsUrl}>
+                  {t('全受賞結果（biomod.net）', 'Full results on biomod.net')}
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <ul class="mt-14 space-y-2 border-t border-gray-200 pt-6">
+      <li>
+        <a class="text-primary underline underline-offset-4" href="/competition/japan-open/">
+          {t('BIOMOD Japan Open（2020–2022年）', 'BIOMOD Japan Open (2020–2022, in Japanese)')}
+        </a>
+      </li>
+      <li>
+        <a class="text-primary underline underline-offset-4" href="https://biomod.net/winners/">
+          {t('2011–2019年の大会結果（biomod.net）', 'Results from 2011 to 2019 on biomod.net')}
+        </a>
+      </li>
+    </ul>
+  </Section>
+</Layout>

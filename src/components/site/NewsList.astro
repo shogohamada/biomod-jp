@@ -1,0 +1,41 @@
+---
+import Image from '~/components/common/Image.astro';
+import { getPermalink } from '~/utils/permalinks';
+import { getFormattedDate } from '~/utils/utils';
+import type { Post } from '~/types';
+
+export interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<ul class="divide-y divide-gray-200 border-y border-gray-200">
+  {
+    posts.map((post) => (
+      <li>
+        <a href={getPermalink(post.permalink, 'post')} class="group flex items-start gap-4 sm:gap-6 py-5">
+          <div class="min-w-0 flex-1">
+            <time datetime={post.publishDate.toISOString()} class="text-sm text-muted">
+              {getFormattedDate(post.publishDate)}
+            </time>
+            <h3 class="mt-1 text-lg font-bold leading-snug text-heading group-hover:text-primary">{post.title}</h3>
+            {post.excerpt && <p class="mt-1 text-muted leading-relaxed">{post.excerpt}</p>}
+          </div>
+          {post.image && (
+            <Image
+              src={post.image}
+              alt=""
+              width={320}
+              height={200}
+              widths={[160, 320]}
+              sizes="160px"
+              layout="none"
+              class="w-24 sm:w-40 aspect-[8/5] shrink-0 rounded object-cover"
+            />
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

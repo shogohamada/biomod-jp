@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FacilityDetail from '~/components/site/views/FacilityDetail.astro';
+import { getFacilities } from '~/utils/site';
+
+export const getStaticPaths = async () =>
+  (await getFacilities()).map((facility) => ({ params: { id: facility.id }, props: { facility } }));
+
+const { facility } = Astro.props as { facility: CollectionEntry<'facilities'> };
+---
+
+<FacilityDetail facility={facility} lang="en" />
