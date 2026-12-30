@@ -22,14 +22,13 @@ const columns = [
 <Layout lang={lang} alternate={t('/en/about/', '/about/')} metadata={{ title }}>
   <PageHero title={title} />
   <Section title={t('設立趣旨', 'Our mission')} tinted>
-    <p class="max-w-3xl text-lg leading-loose">
-      {
-        t(
-          '近年の化学・生物学・情報学の発展に伴い，生体分子の de novo デザインやリデザイン，そしてこれらを利用した分子デバイスや分子システム構築が盛んになっています．本研究所では，創薬分野に代表される将来の革新的医療技術をはじめ，環境・エネルギー・材料など多彩な分野におけるブレイクスルーが期待されるこの新興領域において，研究・教育・産学連携を広く支援する活動を通じ，関連技術の社会実装を目指します．',
-          'With recent advances in chemistry, biology and informatics, the de novo design and redesign of biomolecules, and the development of molecular devices and systems based on them, have become increasingly active. This emerging field is expected to lead to breakthroughs in medicine, including drug discovery, as well as in the environmental, energy and material sciences. The Biomolecular Design Institute promotes the social implementation of these technologies through broad support for research, education and industry-academia collaboration.'
-        )
-      }
-    </p>
+    <p
+      class="max-w-3xl text-lg leading-loose"
+      set:html={t(
+        '近年の化学・生物学・情報学の発展に伴い，生体分子の <i>de novo</i> デザインやリデザイン，そしてこれらを利用した分子デバイスや分子システム構築が盛んになっています．本研究所では，創薬分野に代表される将来の革新的医療技術をはじめ，環境・エネルギー・材料など多彩な分野におけるブレイクスルーが期待されるこの新興領域において，研究・教育・産学連携を広く支援する活動を通じ，関連技術の社会実装を目指します．',
+        'With recent advances in chemistry, biology and informatics, the <i>de novo</i> design and redesign of biomolecules, and the development of molecular devices and systems based on them, have become increasingly active. This emerging field is expected to lead to breakthroughs in medicine, including drug discovery, as well as in the environmental, energy and material sciences. The Biomolecular Design Institute promotes the social implementation of these technologies through broad support for research, education and industry-academia collaboration.'
+      )}
+    />
     <p class="mt-6 max-w-3xl leading-loose">
       {t('本研究所は，', 'The Institute is part of the ')}<a
         class="text-primary underline underline-offset-4"
