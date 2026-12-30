@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDates, pick, type Lang } from '~/utils/site';
+
+export interface Props {
+  item: CollectionEntry<'symposium'>;
+  lang?: Lang;
+}
+const { item, lang = 'ja' } = Astro.props;
+const t = pick(lang);
+const d = item.data;
+const date = d.startDate
+  ? formatDates(lang, d.startDate, d.endDate)
+  : t(`${d.year}年（日程調整中）`, `${d.year} (date to be announced)`);
+const host =
+  d.organizer === 'institute'
+    ? t('主催：生体分子デザイン研究所', 'Organized by the Biomolecular Design Institute')
+    : t('主催：CBI研究機構（研究機構全体で開催）', 'Organized by the CBI Research Institute as a whole');
+---
+
+<article class="border-l-4 border-primary pl-5 md:pl-7">
+  <p class="font-bold text-primary">{date}</p>
+  <h3 class="mt-1 text-xl md:text-2xl font-bold leading-snug text-heading">
+    {
+      lang === 'ja' ? (
+        <a class="hover:text-primary" href={`/symposium/${item.id}/`}>
+          {d.title}
+        </a>
+      ) : (
+        d.titleEn
+      )
+    }
+  </h3>
+  <p class="mt-2 text-sm text-muted">{host}</p>
+  {t(d.venue, d.venueEn) && <p class="mt-1 text-sm text-muted">{t(d.venue, d.venueEn)}</p>}
+  <p class="mt-3 leading-relaxed">{t(d.excerpt, d.excerptEn)}</p>
+</article>

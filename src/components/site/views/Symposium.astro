@@ -1,0 +1,42 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Section from '~/components/site/Section.astro';
+import SymposiumItem from '~/components/site/SymposiumItem.astro';
+import { getSymposia, pick, type Lang } from '~/utils/site';
+
+const { lang = 'ja' } = Astro.props as { lang?: Lang };
+const t = pick(lang);
+const { upcoming, past } = await getSymposia();
+const title = t('シンポジウム', 'Symposium');
+const lead = t(
+  '生体分子デザインに関わる研究者，企業，学生が集い，成果と課題を共有する場をつくります．2027年から，研究所独自のシンポジウムを開始します．',
+  'We bring together researchers, companies and students working on biomolecular design. The Institute will launch its own symposium in 2027.'
+);
+---
+
+<Layout lang={lang} alternate={t('/en/symposium/', '/symposium/')} metadata={{ title, description: lead }}>
+  <PageHero title={title} lead={lead} />
+  {
+    upcoming.length > 0 && (
+      <Section title={t('開催予定', 'Upcoming')} tinted>
+        <div class="space-y-10">
+          {upcoming.map((item) => (
+            <SymposiumItem item={item} lang={lang} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+  {
+    past.length > 0 && (
+      <Section title={t('過去の開催', 'Past events')}>
+        <div class="space-y-10">
+          {past.map((item) => (
+            <SymposiumItem item={item} lang={lang} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+</Layout>

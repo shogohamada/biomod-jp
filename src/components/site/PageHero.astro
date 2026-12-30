@@ -1,0 +1,13 @@
+---
+export interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<header class="mx-auto max-w-5xl px-4 sm:px-6 pt-12 md:pt-20 pb-10 md:pb-14">
+  <h1 class="font-heading text-3xl md:text-5xl font-bold leading-tight text-heading">{title}</h1>
+  {lead && <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{lead}</p>}
+  <slot />
+</header>

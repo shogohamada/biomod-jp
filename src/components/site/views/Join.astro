@@ -1,0 +1,65 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Section from '~/components/site/Section.astro';
+import { pick, type Lang } from '~/utils/site';
+
+const { lang = 'ja' } = Astro.props as { lang?: Lang };
+const t = pick(lang);
+const title = t('参加・支援', 'Join & Support');
+const mail = (to: string) => `mailto:${to}@biomod.jp?subject=${encodeURIComponent('Webpage Inquiry')}`;
+const items = [
+  {
+    title: t('コンペティションに出場する', 'Enter the competition'),
+    text: t(
+      '学部生のチームで参加できます．募集時期と参加要件は大会公式サイトをご覧ください．',
+      'Undergraduate teams can take part. See the official site for dates and requirements.'
+    ),
+    link: 'biomod.net',
+    href: 'https://biomod.net/',
+  },
+  {
+    title: t('コンペティションに協賛・寄付する', 'Sponsor or donate to the competition'),
+    text: t(
+      '複数の協賛プランがあります．運営委員会までご連絡ください．',
+      'Several sponsorship options are available. Please contact the Steering Committee.'
+    ),
+    link: 'competition-sc@biomod.jp',
+    href: mail('competition-sc'),
+  },
+  {
+    title: t('実験ネットワークの会員になる', 'Become a network member'),
+    text: t(
+      '企業会員・学術会員があります．詳細は拠点ネットワーク事務局までご連絡ください．',
+      'Corporate and academic memberships are available. Please contact the network office.'
+    ),
+    link: 'network-sc@biomod.jp',
+    href: mail('network-sc'),
+  },
+  {
+    title: t('シンポジウム・取材・その他', 'Symposium, press and other inquiries'),
+    text: t('研究所事務局までお問い合わせください．', 'Please contact the Institute office.'),
+    link: 'info@biomod.jp',
+    href: mail('info'),
+  },
+];
+---
+
+<Layout lang={lang} alternate={t('/en/join/', '/join/')} metadata={{ title }}>
+  <PageHero title={title} />
+  <Section tinted>
+    <ul class="max-w-3xl divide-y divide-gray-300">
+      {
+        items.map((i) => (
+          <li class="py-6 first:pt-0 last:pb-0">
+            <h2 class="text-xl font-bold text-heading">{i.title}</h2>
+            <p class="mt-2 leading-relaxed">{i.text}</p>
+            <a class="mt-2 inline-block text-primary underline underline-offset-4" href={i.href}>
+              {i.link}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Layout>

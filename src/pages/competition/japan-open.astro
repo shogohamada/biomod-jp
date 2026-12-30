@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import { Content } from '~/content/japan-open.md';
+---
+
+<Layout
+  metadata={{
+    title: 'BIOMOD Japan Open（2020–2022年）',
+    description: '2020年から2022年に開催した BIOMOD Japan Open の記録と受賞結果です．',
+  }}
+>
+  <PageHero title="BIOMOD Japan Open" lead="2020–2022年の開催記録（アーカイブ）" />
+  <div
+    class="prose mx-auto max-w-5xl px-4 sm:px-6 pb-20 prose-headings:text-heading prose-headings:scroll-mt-24 prose-a:text-primary"
+  >
+    <Content />
+  </div>
+</Layout>

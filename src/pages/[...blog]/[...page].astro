@@ -1,0 +1,33 @@
+---
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+
+import Layout from '~/layouts/PageLayout.astro';
+import NewsList from '~/components/site/NewsList.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Pagination from '~/components/blog/Pagination.astro';
+import { blogListRobots, getStaticPathsBlogList } from '~/utils/blog';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return await getStaticPathsBlogList({ paginate });
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page } = Astro.props as Props;
+const currentPage = page.currentPage ?? 1;
+
+const metadata = {
+  title: currentPage > 1 ? `ニュース（${currentPage}ページ）` : 'ニュース',
+  description: '生体分子デザイン研究所からのお知らせと活動報告です．',
+  robots: { index: blogListRobots?.index && currentPage === 1, follow: blogListRobots?.follow },
+};
+---
+
+<Layout metadata={metadata}>
+  <PageHero title="ニュース" lead="研究所からのお知らせと活動報告です．" />
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 pb-20">
+    <NewsList posts={page.data} />
+    <div class="mt-10">
+      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} prevText="新しい記事" nextText="過去の記事" />
+    </div>
+  </div>
+</Layout>

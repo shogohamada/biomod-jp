@@ -1,0 +1,105 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Section from '~/components/site/Section.astro';
+import FacilityGrid from '~/components/site/FacilityGrid.astro';
+import Image from '~/components/common/Image.astro';
+import { pick, type Lang } from '~/utils/site';
+
+const { lang = 'ja' } = Astro.props as { lang?: Lang };
+const t = pick(lang);
+const title = t('実験ネットワーク', 'Experiment Facility Network');
+const lead = t(
+  '大学の垣根を越えた共有実験拠点を，研究コミュニティと産業界の皆様に開きます．',
+  'Shared experiment facilities across universities, open to the research community and industry in Japan.'
+);
+const services = [
+  {
+    title: t('拠点の利用（会員）', 'Facility access (members)'),
+    text: t(
+      '会員（研究所員）は，共有実験拠点を安価に利用できます．消耗品などの実費をご負担いただく場合があります．',
+      'Members can use the shared facilities at a reduced cost. Consumables may be charged separately.'
+    ),
+  },
+  {
+    title: t('コンサルティング（会員）', 'Consulting (members)'),
+    text: t(
+      '必要に応じて秘密保持契約などを結んだうえで，分子ロボティクス・分子サイバネティクスの研究者から助言や技術提供を受けられます．具体的な開発に進む場合は，各研究者との共同研究へ移行することもできます．',
+      'Under a non-disclosure agreement where needed, members can receive advice and technology from researchers in molecular robotics and molecular cybernetics, and may move on to joint research with them.'
+    ),
+  },
+  {
+    title: t('知的財産の扱い', 'Intellectual property'),
+    text: t(
+      '本研究所は非営利団体であり，ご利用の過程で得られた知的財産権を一切主張しません．',
+      'As a non-profit organization, the Institute claims no intellectual property rights arising from the use of the network.'
+    ),
+  },
+];
+---
+
+<Layout lang={lang} alternate={t('/en/network/', '/network/')} metadata={{ title, description: lead }}>
+  <PageHero title={title} lead={lead} />
+
+  <Section tinted>
+    <div class="grid items-center gap-8 md:grid-cols-2">
+      <div class="space-y-4 leading-relaxed">
+        <p>
+          {
+            t(
+              '学術変革領域研究（A）「分子サイバネティクス」で構築した共有実験拠点ネットワークを発展させたものです．最先端の設備に加え，研究者による開発コンサルティングやノウハウの共有を受けられます．',
+              'The network builds on the shared facilities established by the Molecular Cybernetics project (MEXT Grant-in-Aid for Transformative Research Areas (A)). It offers advanced equipment together with consulting and know-how from researchers.'
+            )
+          }
+        </p>
+        <p>
+          {
+            t(
+              '企業会員・学術会員としてご加入いただくことで，ネットワークをご利用いただけます．',
+              'It is available to corporate and academic members.'
+            )
+          }
+        </p>
+      </div>
+      <Image
+        src="~/assets/images/network/map.png"
+        alt={t(
+          '拠点の所在地：東北（インテグレーション），横浜（本部），名古屋（人工核酸），関西（単分子観察），鳥取（ペプチド）',
+          'Locations: Tohoku (integration), Yokohama (headquarters), Nagoya (nucleic acids), Kansai (single-molecule observation), Tottori (peptides)'
+        )}
+        widths={[480, 960]}
+        sizes="480px"
+        layout="none"
+        class="mx-auto h-auto w-full max-w-md mix-blend-multiply"
+      />
+    </div>
+  </Section>
+
+  <Section title={t('4つの拠点', 'Four facilities')}>
+    <FacilityGrid lang={lang} />
+  </Section>
+
+  <Section id="contact" title={t('利用できること', 'What we offer')} tinted>
+    <dl class="max-w-3xl space-y-6">
+      {
+        services.map((s) => (
+          <div>
+            <dt class="text-lg font-bold text-heading">{s.title}</dt>
+            <dd class="mt-1 leading-relaxed">{s.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-10 leading-relaxed">
+      {
+        t(
+          '会員種別や利用条件は，拠点ネットワーク事務局までお問い合わせください．',
+          'For membership and terms of use, please contact the network office.'
+        )
+      }
+    </p>
+    <a href={`mailto:network-sc@biomod.jp?subject=${encodeURIComponent('Webpage Inquiry')}`} class="btn-primary mt-4">
+      {t('事務局にメールする', 'Email the network office')}
+    </a>
+  </Section>
+</Layout>
