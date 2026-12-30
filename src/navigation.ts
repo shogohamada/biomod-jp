@@ -3,7 +3,7 @@ import type { Lang } from './utils/site';
 const pages = {
   ja: [
     { text: 'コンペティション', href: '/competition/' },
-    { text: '実験ネットワーク', href: '/network/' },
+    { text: '共有実験拠点ネットワーク', href: '/network/' },
     { text: 'シンポジウム', href: '/symposium/' },
     { text: 'ニュース', href: '/news/' },
     { text: '研究所について', href: '/about/' },

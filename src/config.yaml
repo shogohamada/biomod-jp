@@ -8,7 +8,7 @@ metadata:
   title:
     default: 生体分子デザイン研究所 – Biomolecular Design Institute
     template: '%s — 生体分子デザイン研究所'
-  description: CBI研究機構 生体分子デザイン研究所（BIOMOD Institute）は，コンペティション・実験ネットワーク・シンポジウムを柱に，生体分子デザイン分野の研究・教育・産学連携を支援しています．
+  description: CBI研究機構 生体分子デザイン研究所（BIOMOD Institute）は，コンペティション・共有実験拠点ネットワーク・シンポジウムを柱に，生体分子デザイン分野の研究・教育・産学連携を支援しています．
   robots:
     index: true
     follow: true

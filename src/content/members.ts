@@ -26,7 +26,7 @@ export const committee: Member[] = [
   { name: 'Víctor Rodríguez García', note: 'メキシコ', noteEn: 'Mexico' },
 ];
 
-/** 実験ネットワーク */
+/** 共有実験拠点ネットワーク */
 export const network: Member[] = [
   { name: '豊田 太郎', nameEn: 'Taro Toyota', note: '東京大学・拠点長', noteEn: 'The University of Tokyo, Director' },
   { name: '村山 恵司', nameEn: 'Keiji Murayama', note: '名古屋大学・拠点長', noteEn: 'Nagoya University, Director' },

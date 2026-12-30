@@ -8,7 +8,7 @@ import { pick, type Lang } from '~/utils/site';
 
 const { lang = 'ja' } = Astro.props as { lang?: Lang };
 const t = pick(lang);
-const title = t('実験ネットワーク', 'Experiment Facility Network');
+const title = t('共有実験拠点ネットワーク', 'Shared Experiment Facility Network');
 const lead = t(
   '大学の垣根を越えた共有実験拠点を，研究コミュニティと産業界の皆様に開きます．',
   'Shared experiment facilities across universities, open to the research community and industry in Japan.'
