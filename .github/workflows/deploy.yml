@@ -25,6 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # 独自ドメインの設定前は，仮アドレス（/biomod-jp/）で表示できるようにする
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: node scripts/base-path.mjs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

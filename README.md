@@ -75,8 +75,8 @@ npm run build
 
 1. さくらの `biomod.jp` の公開フォルダーを，`.htaccess` も含めて丸ごと手元に保存する．動画や設定は GitHub に入っていません．
 2. このリポジトリの Settings → Pages → Source を「GitHub Actions」にする．
-3. 新しいサイトを `main` に取り込み，Actions の「Deploy to GitHub Pages」が成功したことを確かめる．
-4. Settings → Pages → Custom domain に `www.biomod.jp` を設定する．
+3. 新しいサイトを `main` に取り込み，Actions の「Deploy to GitHub Pages」が成功したことを確かめる．仮アドレス <https://shogohamada.github.io/biomod-jp/> で表示を確認できる（検索結果には出ない）．
+4. Settings → Pages → Custom domain に `www.biomod.jp` を設定する．**設定したら，Actions の「Deploy to GitHub Pages」を手動で実行する**（Run workflow）．仮アドレス用のURLが `www.biomod.jp` 用に切り替わる．
 5. DNS で，`www` の CNAME を `shogohamada.github.io` にする．`www` に別のレコードがあれば置き換える．`biomod.jp` 自体，メール（MX），`portal` のレコードは変えない．
 6. `www.biomod.jp` で新しいサイトが表示されたら，Settings → Pages の「Enforce HTTPS」を有効にする．証明書の発行に最大24時間ほどかかることがある．
 7. さくらの管理画面で，www の有無を統一する転送を使っていれば外す．SSL証明書は `biomod.jp` 用を有効なままにする（`www` を含む証明書は，自動更新に失敗することがある）．
