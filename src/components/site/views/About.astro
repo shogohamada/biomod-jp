@@ -4,14 +4,18 @@ import PageHero from '~/components/site/PageHero.astro';
 import Section from '~/components/site/Section.astro';
 import { pick, type Lang } from '~/utils/site';
 import { CBIRI_URL } from '~/navigation';
-import { committee, director, network } from '~/content/members';
+import { committee, director, editors, network } from '~/content/members';
 
 const { lang = 'ja' } = Astro.props as { lang?: Lang };
 const t = pick(lang);
 const title = t('研究所について', 'About the Institute');
-const groups = [
-  { title: t('BIOMODコンペティション運営委員会', 'BIOMOD Competition Steering Committee'), members: committee },
-  { title: t('共有実験拠点ネットワーク', 'Shared Experiment Facility Network'), members: network },
+// 左右の列ごとに並べる
+const columns = [
+  [{ title: t('BIOMODコンペティション運営委員会', 'BIOMOD Competition Steering Committee'), members: committee }],
+  [
+    { title: t('共有実験拠点ネットワーク', 'Shared Experiment Facility Network'), members: network },
+    { title: t('Institute Report編集部', 'Institute Report Editorial Team'), members: editors },
+  ],
 ];
 ---
 
@@ -45,17 +49,21 @@ const groups = [
     </div>
     <div class="grid gap-10 md:grid-cols-2">
       {
-        groups.map((g) => (
-          <div>
-            <h3 class="text-lg font-bold text-heading">{g.title}</h3>
-            <ul class="mt-3 divide-y divide-gray-200 border-y border-gray-200">
-              {g.members.map((m) => (
-                <li class="flex flex-wrap justify-between gap-x-4 py-2">
-                  <span>{t(m.name, m.nameEn ?? m.name)}</span>
-                  <span class="text-sm text-muted">{t(m.note, m.noteEn)}</span>
-                </li>
-              ))}
-            </ul>
+        columns.map((groups) => (
+          <div class="space-y-10">
+            {groups.map((g) => (
+              <div>
+                <h3 class="text-lg font-bold text-heading">{g.title}</h3>
+                <ul class="mt-3 divide-y divide-gray-200 border-y border-gray-200">
+                  {g.members.map((m) => (
+                    <li class="flex flex-wrap justify-between gap-x-4 py-2">
+                      <span>{t(m.name, m.nameEn ?? m.name)}</span>
+                      <span class="text-sm text-muted">{t(m.note, m.noteEn)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         ))
       }
